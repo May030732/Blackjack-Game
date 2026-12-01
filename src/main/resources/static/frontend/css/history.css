@@ -1,35 +1,782 @@
-.history-sidebar {
-  background: rgba(0, 18, 7, 0.92);
+
+/* ==========================================
+   1. 主題色彩與全域設定
+========================================== */
+
+:root {
+    color-scheme: dark;
+
+    --surface: #00180a;
+    --lowest: #001207;
+    --low: #002110;
+    --container: #012513;
+    --high: #0d301d;
+    --highest: #193b27;
+    --bright: #1e402b;
+
+    --primary: #ffd682;
+    --primary-container: #e5b95c;
+    --on-primary: #402d00;
+
+    --text: #c5eccf;
+    --muted: #d1c5b2;
+    --outline: #9a8f7e;
+
+    --secondary: #97d4aa;
+    --error: #ffb4ab;
+    --error-container: #93000a;
+
+    --sidebar: 288px;
+    --topbar: 80px;
 }
 
-.history-search-input {
-  border: 1px solid rgba(78, 70, 55, 0.8);
-  background: #00150a;
+* {
+    box-sizing: border-box;
 }
 
-.history-search-input:focus {
-  border-color: #ffd682;
-  box-shadow: 0 0 0 1px rgba(255, 214, 130, 0.55);
+[hidden] {
+    display: none !important;
 }
 
-.history-table th,
-.history-table td {
-  border-bottom: 1px solid rgba(78, 70, 55, 0.45);
+body.history-page {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font: 14px/1.45 "Noto Sans", sans-serif;
 }
 
-.history-table th {
-  color: #ffd682;
-  font-family: "Noto Serif", serif;
-  font-weight: 600;
+h1,
+h2,
+strong,
+.brand,
+.back {
+    font-family: "Noto Serif", serif;
 }
 
-.history-table tbody tr:hover {
-  background: rgba(13, 48, 29, 0.72);
+p,
+h1,
+h2 {
+    margin: 0;
 }
 
-@media (max-width: 768px) {
-  .history-sidebar {
-    position: static;
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a.back {
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: var(--high);
+    color: var(--muted);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    transition: background-color 0.2s;
+}
+
+button:hover:not(:disabled),
+a.back:hover {
+    background: var(--bright);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: var(--primary-container);
+    color: var(--on-primary);
+    font-weight: 700;
+}
+
+button.primary:hover:not(:disabled) {
+    background: var(--primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+small,
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--outline);
+}
+
+.material-symbols-outlined {
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+
+/* ==========================================
+   2. 左側導覽列
+========================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+
+    width: var(--sidebar);
+    background: var(--lowest);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    z-index: 50;
+}
+
+.brand {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 24px;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.brand > .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.brand small,
+.identity small {
+    display: block;
+    text-transform: uppercase;
+}
+
+.nav-label {
+    padding: 8px 24px;
+}
+
+nav {
+    padding: 0 16px;
+    display: grid;
+    gap: 4px;
+}
+
+nav a,
+nav .nav-disabled {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 10px 16px;
+    border-radius: 4px;
+    color: var(--muted);
+}
+
+nav a[aria-current] {
+    background: #165333;
+    color: var(--text);
+}
+
+.nav-disabled {
+    opacity: 0.55;
+}
+
+.seat {
+    margin: 16px;
+    padding: 16px;
+    background: var(--low);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.seat div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.seat strong {
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   3. 頂部資訊列
+========================================== */
+
+.workspace {
+    margin-left: var(--sidebar);
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar);
+    right: 0;
+
+    height: var(--topbar);
+    background: rgba(0, 24, 10, 0.85);
+    backdrop-filter: blur(16px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+    z-index: 40;
+}
+
+.salon {
+    background: var(--high);
+    color: var(--secondary);
+    padding: 5px 16px;
+    border-radius: 12px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+.top-actions,
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.top-actions button {
+    background: transparent;
+    padding: 6px;
+    font-size: 12px;
+}
+
+.identity {
+    text-align: right;
+    font-size: 12px;
+}
+
+.identity small {
+    color: var(--primary);
+}
+
+.avatar {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: 50%;
+    padding: 7px;
+}
+
+
+/* ==========================================
+   4. 主要內容與頁面標題
+========================================== */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: calc(var(--topbar) + 32px) 32px 40px;
+}
+
+.page-heading,
+.heading-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.page-heading {
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.spade {
+    flex: none;
+    display: grid;
+    place-items: center;
+
+    width: 56px;
+    height: 56px;
+
+    background: var(--high);
+    border-radius: 8px;
+    color: var(--primary);
+
+    font-size: 48px;
+    line-height: 1;
+    text-shadow: 0 0 8px #ffd68273;
+}
+
+h1 {
+    font-size: 36px;
+    line-height: 1.22;
+    font-weight: 500;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+}
+
+h1 small {
+    white-space: nowrap;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.back {
+    background: var(--lowest);
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   5. 統計資訊卡片
+========================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.summary article {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--low);
+    border-radius: 8px;
+    padding: 24px;
+
+    box-shadow: 0 5px 16px #0003;
+}
+
+.summary article::after {
+    content: "";
+    position: absolute;
+
+    right: -24px;
+    bottom: -24px;
+
+    width: 112px;
+    height: 112px;
+
+    border-radius: 50%;
+    background: #ffd6820d;
+    filter: blur(18px);
+    pointer-events: none;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 16px;
+}
+
+.card-heading .material-symbols-outlined {
+    background: var(--container);
+    color: var(--primary);
+
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 24px;
+}
+
+.summary strong {
+    font-size: 48px;
+    line-height: 1.17;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.summary article:last-child strong {
+    color: var(--secondary);
+}
+
+.summary article strong.chip-negative {
+    color: var(--error);
+}
+
+.summary article strong.chip-zero {
+    color: var(--outline);
+}
+
+.summary p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   6. 搜尋區域
+========================================== */
+
+.search-panel,
+.table-panel {
+    background: var(--lowest);
+    border-radius: 8px;
+    box-shadow: 0 5px 16px #0003;
+    overflow: hidden;
+}
+
+.search-panel {
+    padding: 24px;
+    margin-bottom: 16px;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-input {
+    position: relative;
+    flex: 1;
+    min-width: 120px;
+}
+
+.search-input span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--outline);
+}
+
+input {
     width: 100%;
-  }
+    border: 0;
+    border-radius: 4px;
+
+    background: var(--low);
+    color: var(--text);
+
+    padding: 12px 12px 12px 40px;
+}
+
+input::placeholder {
+    color: var(--outline);
+}
+
+input:focus {
+    background: var(--container);
+}
+
+.filter {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--outline);
+}
+
+.filter strong {
+    color: var(--text);
+}
+
+.search-meta,
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 11px;
+    color: var(--outline);
+}
+
+.search-meta {
+    margin-top: 16px;
+}
+
+.search-meta span:first-child {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   7. 歷史紀錄表格
+========================================== */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 16px;
+}
+
+th {
+    background: var(--container);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(odd) {
+    background: var(--low);
+}
+
+tbody tr:hover {
+    background: var(--container);
+}
+
+th:nth-child(4),
+th:nth-child(8),
+th:nth-child(9),
+td:nth-child(4),
+td:nth-child(8),
+td:nth-child(9) {
+    text-align: right;
+}
+
+th:nth-child(n+5):nth-child(-n+7),
+td:nth-child(n+5):nth-child(-n+7) {
+    text-align: center;
+}
+
+td:first-child {
+    color: var(--primary);
+}
+
+td:nth-child(2),
+td:last-child {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   8. 點數與爆牌標記
+========================================== */
+
+.score {
+    display: inline-grid;
+    place-items: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    background: var(--high);
+    border-radius: 4px;
+    color: var(--primary);
+}
+
+.score.bust {
+    background: var(--error-container);
+    color: var(--error);
+}
+
+.score.twenty-one {
+    background: var(--primary-container);
+    color: var(--on-primary);
+}
+
+.bust-label {
+    display: block;
+    color: var(--error);
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   9. 遊戲結果與籌碼變化
+========================================== */
+
+.result {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.result-win {
+    background: #ffd6821a;
+    color: var(--primary);
+}
+
+.result-lose {
+    background: #93000a4d;
+    color: var(--error);
+}
+
+.result-push {
+    background: var(--highest);
+    color: var(--muted);
+}
+
+.chip-positive {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.chip-negative {
+    color: var(--error);
+    font-weight: 700;
+}
+
+.chip-zero {
+    color: var(--outline);
+}
+
+.table-footer {
+    background: var(--container);
+    padding: 8px 24px;
+}
+
+
+/* ==========================================
+   10. 例外狀態
+========================================== */
+
+.state-panel {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.state-panel > .material-symbols-outlined {
+    font-size: 36px;
+    color: var(--primary);
+
+    background: var(--container);
+    padding: 14px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+.state-panel h2 {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.state-panel p {
+    max-width: 420px;
+    margin: 8px auto 16px;
+    color: var(--muted);
+}
+
+.state-panel[data-state="error"] h2,
+.state-panel[data-state="error"] > .material-symbols-outlined {
+    color: var(--error);
+}
+
+
+/* ==========================================
+   11. 響應式設計
+========================================== */
+
+@media (max-width: 1050px) {
+
+    :root {
+        --sidebar: 220px;
+    }
+
+    .top-actions > button {
+        display: none;
+    }
+
+    main {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .summary {
+        gap: 12px;
+    }
+
+    .summary article {
+        padding: 16px;
+    }
+
+    .summary strong {
+        font-size: 36px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    form {
+        flex-wrap: wrap;
+    }
+
+    .filter {
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+
+    :root {
+        --sidebar: 0px;
+        --topbar: 64px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .identity {
+        display: none;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .summary strong {
+        font-size: 40px;
+    }
+
+    main {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .search-panel {
+        padding: 16px;
+    }
+
+    .search-input {
+        flex-basis: 100%;
+    }
+
+    .search-meta,
+    .table-footer {
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
 }

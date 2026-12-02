@@ -34,7 +34,7 @@ public class GameController {
     @GetMapping("/state")
     public GameView getState(HttpSession session) {
         synchronized (session) {
-            return toView(getGame(session));
+            return toView(getGame(session), session);
         }
     }
 
@@ -61,7 +61,10 @@ public class GameController {
                             return badRequest("目前無法下注，請確認牌局狀態和下注金額。");
                         }
 
-                        // 下注時記下本局所屬的會員與下注前籌碼。
+                        // 會員與訪客都需要這個數值，才能顯示本局籌碼淨變化。
+                        session.setAttribute("roundStartingChips", chipsBeforeBet);
+
+                        // 會員另外記錄本局的身分，供歷史戰績存檔使用。
                         if (session.getAttribute("memberUid") instanceof Integer uid) {
                             session.setAttribute(
                                     "roundHistory",
@@ -89,7 +92,7 @@ public class GameController {
 
                 // 停牌、爆牌或開局 Blackjack 都可能在這裡完成結算。
                 saveSettledRound(game, session);
-                return ResponseEntity.ok(toView(game));
+                return ResponseEntity.ok(toView(game, session));
             } catch (DataAccessException e) {
                 return ResponseEntity.internalServerError().body(Map.of(
                         "error",
@@ -119,7 +122,7 @@ public class GameController {
 
         historyRepository.save(record);
 
-        // 存檔成功後移除本局資料，避免下一次操作重複寫入。
+        // 存檔成功後移除待寫入資料，避免重複新增同一筆歷史紀錄。
         session.removeAttribute("roundHistory");
     }
 
@@ -129,12 +132,13 @@ public class GameController {
         if (game == null) {
             game = new BlackJackGame();
             session.setAttribute("blackjackGame", game);
+            session.removeAttribute("roundStartingChips");
         }
 
         return game;
     }
 
-    private GameView toView(BlackJackGame game) {
+    private GameView toView(BlackJackGame game, HttpSession session) {
         GameState state = game.getState();
 
         String phase = switch (state) {
@@ -172,6 +176,20 @@ public class GameController {
             }
         }
 
+        int chips = game.getPlayer().getChips();
+        boolean settled = state == GameState.ROUND_OVER || state == GameState.GAME_OVER;
+        Integer dealerScore = null;
+        Integer chipChange = null;
+
+        if (settled && result != null) {
+            // 結算後才提供莊家總點數，避免玩家回合透露底牌資訊。
+            dealerScore = dealer.getHand().calculateScore();
+
+            if (session.getAttribute("roundStartingChips") instanceof Integer startingChips) {
+                chipChange = chips - startingChips;
+            }
+        }
+
         return new GameView(
                 phase,
                 actions,
@@ -180,7 +198,9 @@ public class GameController {
                 playerCards,
                 dealerCards,
                 game.getCurrentBet(),
-                game.getPlayer().getChips());
+                chips,
+                dealerScore,
+                chipChange);
     }
 
     private CardView toCardView(Card card) {
@@ -208,5 +228,7 @@ public class GameController {
             List<CardView> playerCards,
             List<CardView> dealerCards,
             int currentBet,
-            int chips) {}
+            int chips,
+            Integer dealerScore,
+            Integer chipChange) {}
 }

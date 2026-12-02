@@ -76,6 +76,12 @@
         <span class="font-label-sm tracking-widest text-primary" data-game-stage="settled" hidden>本局已結算</span>
         <span class="font-label-sm tracking-widest text-primary" data-game-stage="game-over" hidden>本次遊戲結束</span>
 
+        <div class="mt-4 rounded-lg border border-primary/30 p-4" data-settlement-panel aria-live="polite" hidden>
+          <h2 class="font-headline-sm text-primary" data-settlement-title></h2>
+          <p class="mt-2" data-settlement-scores></p>
+          <p class="mt-1" data-settlement-chip-change></p>
+        </div>
+
         <!-- 下注金額由 game.js 讀取，再送給遊戲 API。 -->
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
           <label for="bet-amount" class="font-label-md text-primary">下注金額</label>
@@ -123,8 +129,8 @@
 
     <footer class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-primary/20 pt-4 text-body-sm text-on-surface-variant">
       <span>牌組狀態：<span class="text-outline">由伺服器提供</span></span>
-      <span>本局下注：<span class="text-outline">—</span></span>
-      <span>現有籌碼：<span class="text-outline">—</span></span>
+      <span>本局下注：<span class="text-outline" data-current-bet>—</span></span>
+      <span>現有籌碼：<span class="text-outline" data-current-chips>—</span></span>
       <button class="surface-button rounded-lg px-4 py-2 font-label-md" type="button" data-next-round>重新取得狀態</button>
     </footer>
   </main>
@@ -142,7 +148,7 @@
         動畫效果<input type="checkbox" class="accent-yellow-500" checked>
       </label>
       <p class="mt-4 text-body-sm text-on-surface-variant">發牌規則及洗牌設定由遊戲服務管理。</p>
-      <button class="surface-button mt-5 w-full rounded-lg py-3 font-label-md" type="button" data-modal-close>完成</button>
+      <button class="gold-button mt-5 w-full rounded-lg py-3 font-label-md" type="button" data-modal-close>完成</button>
     </section>
   </div>
 

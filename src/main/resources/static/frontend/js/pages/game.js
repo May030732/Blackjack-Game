@@ -51,6 +51,13 @@ const playerCards = document.querySelector("[data-player-cards]");
 const currentBet = document.querySelector("[data-current-bet]");
 const currentChips = document.querySelector("[data-current-chips]");
 
+const settlementPanel = document.querySelector("[data-settlement-panel]");
+const settlementTitle = settlementPanel?.querySelector("[data-settlement-title]");
+const settlementScores = settlementPanel?.querySelector("[data-settlement-scores]");
+const settlementChipChange = settlementPanel?.querySelector(
+  "[data-settlement-chip-change]",
+);
+
 let availableActions = new Set();
 let busy = false;
 
@@ -85,13 +92,45 @@ function renderCards(container, cards) {
     }
 
     const redSuit = card.suit === "HEARTS" || card.suit === "DIAMONDS";
-    element.classList.add("playing-card", redSuit ? "text-red-700" : "text-black");
+    element.classList.add(
+      "playing-card",
+      redSuit ? "text-red-700" : "text-black",
+    );
     element.textContent = `${ranks[card.rank] ?? "?"}${suits[card.suit] ?? ""}`;
     return element;
   });
 
-  // 用最新手牌替換舊畫面，避免重複顯示同一張牌。
+  // 收到最新牌局狀態後，替換舊手牌。
   container.replaceChildren(...elements);
+}
+
+function renderSettlementSummary(state) {
+  if (!settlementPanel) return;
+
+  const isSettled = state.phase === "settled" || state.phase === "game-over";
+  settlementPanel.hidden = !isSettled || !state.result;
+  if (settlementPanel.hidden) return;
+
+  if (settlementTitle) {
+    settlementTitle.textContent = resultLabels[state.result] ?? state.result;
+  }
+
+  if (settlementScores) {
+    const playerScore = state.playerScore ?? "—";
+    const dealerScore = state.dealerScore ?? "—";
+
+    settlementScores.textContent = `玩家 ${playerScore} 點｜莊家 ${dealerScore} 點`;
+  }
+
+  if (settlementChipChange) {
+    // 籌碼淨變化是這一局的輸贏金額，平手也要顯示 0。
+    const chipChange = state.chipChange;
+    const changeText = Number.isFinite(chipChange)
+      ? `${chipChange > 0 ? "+" : ""}${chipChange}`
+      : "—";
+
+    settlementChipChange.textContent = `本局籌碼淨變化：${changeText}`;
+  }
 }
 
 function renderGameState(state) {
@@ -123,6 +162,7 @@ function renderGameState(state) {
 
   renderCards(dealerCards, state.dealerCards);
   renderCards(playerCards, state.playerCards);
+  renderSettlementSummary(state);
 
   if (currentBet) {
     currentBet.textContent = state.currentBet ?? "—";

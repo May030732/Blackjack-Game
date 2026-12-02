@@ -2043,3 +2043,448 @@ body[data-card-theme="black"] {
     }
 
 }
+
+/* ========================================
+   ACCOUNT INFORMATION
+   ======================================== */
+
+.account-dialog {
+    width: min(100%, 480px);
+    padding: 0;
+    overflow: auto;
+    text-align: left;
+}
+
+.account-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 1.25rem 1.5rem;
+
+    border-bottom: 1px solid var(--game-border);
+
+    background: rgba(0, 18, 7, 0.5);
+}
+
+.account-header h2 {
+    color: #fcfaf2;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+}
+
+.account-header .dialog-close {
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+}
+
+.account-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+
+/* ========================================
+   ACCOUNT PROFILE
+   ======================================== */
+
+.account-profile {
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+    padding: 1rem;
+
+    border: 1px solid var(--game-border);
+    border-radius: 12px;
+
+    background: rgba(0, 18, 7, 0.7);
+}
+
+.account-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    flex: 0 0 auto;
+
+    border: 2px solid var(--game-gold-dark);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #193b27,
+        #001207
+    );
+
+    color: var(--game-gold);
+
+    font-family: "Noto Serif", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.account-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.5rem;
+}
+
+.account-name-row strong {
+    color: #fcfaf2;
+
+    font-family: "Noto Serif", serif;
+    font-size: 1rem;
+
+    overflow-wrap: anywhere;
+}
+
+.account-badge {
+    padding: 0.2rem 0.5rem;
+
+    border: 1px solid var(--game-border);
+    border-radius: 5px;
+
+    background: rgba(229, 185, 92, 0.08);
+    color: var(--game-gold);
+
+    font-size: 0.65rem;
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+}
+
+.account-identity p {
+    margin-top: 0.4rem;
+
+    color: #97d4aa;
+
+    font-size: 0.75rem;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ACCOUNT STATISTICS
+   ======================================== */
+
+.account-statistics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 0.65rem;
+}
+
+.account-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.4rem;
+
+    min-width: 0;
+    padding: 0.85rem 0.25rem;
+
+    border: 1px solid rgba(229, 185, 92, 0.2);
+    border-radius: 10px;
+
+    background: rgba(0, 18, 7, 0.65);
+
+    text-align: center;
+}
+
+.account-stat .material-symbols-outlined {
+    color: var(--game-gold-dark);
+    font-size: 22px;
+}
+
+.account-stat strong {
+    color: var(--game-gold);
+
+    font-family: "Noto Serif", serif;
+    font-size: clamp(0.9rem, 3vw, 1.25rem);
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.account-stat small {
+    color: #97d4aa;
+    font-size: 0.65rem;
+}
+
+
+/* ========================================
+   ACCOUNT OPTIONS
+   ======================================== */
+
+.account-option {
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+    padding: 0.85rem;
+
+    border: 1px solid rgba(229, 185, 92, 0.18);
+    border-radius: 10px;
+
+    background: rgba(13, 48, 29, 0.45);
+}
+
+.account-option-icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 auto;
+
+    border-radius: 8px;
+
+    background: #001207;
+    color: var(--game-gold);
+}
+
+.account-option-icon .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.account-option-text {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 0.25rem;
+}
+
+.account-option-text strong {
+    color: #fcfaf2;
+
+    font-family: "Noto Serif", serif;
+    font-size: 0.85rem;
+}
+
+.account-option-text small {
+    color: #97d4aa;
+
+    font-size: 0.7rem;
+    line-height: 1.5;
+}
+
+.account-small-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-height: 34px;
+    padding: 0.45rem 0.75rem;
+
+    border: 1px solid var(--game-border);
+    border-radius: 7px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.account-small-button:disabled {
+    cursor: not-allowed;
+
+    background: #193b27;
+    color: #9a8f7e;
+
+    opacity: 0.6;
+}
+
+.logout-icon {
+    color: var(--game-error);
+}
+
+.logout-button {
+    border-color: rgba(255, 180, 171, 0.3);
+}
+
+.account-notice {
+    color: #9a8f7e;
+
+    font-size: 0.7rem;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.account-footer {
+    padding: 1rem 1.5rem;
+
+    border-top: 1px solid var(--game-border);
+}
+
+.account-footer .dialog-primary {
+    margin-top: 0;
+}
+
+
+/* ========================================
+   SESSION EXPIRED
+   ======================================== */
+
+.session-expired-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+
+    display: grid;
+    place-items: center;
+
+    padding: 1rem;
+
+    overflow-y: auto;
+
+    background: rgba(0, 18, 7, 0.88);
+
+    backdrop-filter: blur(8px);
+}
+
+.session-expired-dialog {
+    width: min(100%, 420px);
+
+    padding: 2rem;
+
+    border-color: rgba(229, 185, 92, 0.5);
+}
+
+.session-expired-icon {
+    display: grid;
+    place-items: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 1.25rem;
+
+    border: 1px solid var(--game-border);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #193b27,
+        #001207
+    );
+
+    color: var(--game-gold);
+
+    box-shadow:
+        0 0 25px rgba(229, 185, 92, 0.12);
+}
+
+.session-expired-icon .material-symbols-outlined {
+    font-size: 38px;
+}
+
+.session-expired-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.6rem;
+
+    margin-top: 1.25rem;
+    padding: 0.85rem;
+
+    border: 1px solid var(--game-border);
+    border-radius: 10px;
+
+    background: rgba(229, 185, 92, 0.06);
+
+    text-align: left;
+}
+
+.session-expired-notice .material-symbols-outlined {
+    color: var(--game-gold);
+    font-size: 18px;
+}
+
+.session-expired-notice p {
+    color: var(--game-muted);
+
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+.session-expired-dialog .dialog-primary {
+    margin-top: 0.85rem;
+}
+
+
+/* ========================================
+   ACCOUNT RESPONSIVE
+   ======================================== */
+
+@media (max-width: 480px) {
+
+    .account-content {
+        padding: 1rem;
+    }
+
+    .account-header,
+    .account-footer {
+        padding: 1rem;
+    }
+
+    .account-profile {
+        padding: 0.75rem;
+    }
+
+    .account-avatar {
+        width: 48px;
+        height: 48px;
+
+        font-size: 1.25rem;
+    }
+
+    .account-option {
+        gap: 0.5rem;
+        padding: 0.65rem;
+    }
+
+    .account-option-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .account-small-button {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.65rem;
+    }
+
+    .session-expired-dialog {
+        padding: 1.5rem;
+    }
+
+}

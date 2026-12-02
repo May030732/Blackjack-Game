@@ -1,9 +1,18 @@
 
 import { showToast } from "../common/ui.js";
-
+import { setGuestMode } from "../common/auth-state.js";
 /* ========================================
    BLACKJACK 21 - Home Page
    ======================================== */
+
+
+const guestButton = document.querySelector(
+    "[data-guest-entry]"
+);
+
+guestButton?.addEventListener("click", () => {
+    setGuestMode();
+});
 
 // 各入口的操作提示
 const actionFeedback = {

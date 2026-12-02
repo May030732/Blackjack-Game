@@ -2,7 +2,7 @@
 import { attachPasswordVisibility } from "../common/forms.js";
 import { showToast } from "../common/ui.js";
 import { login } from "../api/auth-api.js";
-
+import { saveMember } from "../common/auth-state.js";
 
 /* ========================================
    BLACKJACK 21 - Login Page
@@ -481,12 +481,18 @@ form.addEventListener("submit", async (event) => {
            Session 由後端負責管理
            -------------------------------- */
 
-        await login(credentials);
+        const member = await login(credentials);
+        saveMember(member);
 
     } catch (error) {
 
         // 取得實際 API 錯誤訊息
-        const message = getLoginErrorMessage(error);
+        const member = await login({
+            username,
+            password
+        });
+
+        saveMember(member);
 
         // 顯示原版紅色錯誤提示區
         showLoginError(message);

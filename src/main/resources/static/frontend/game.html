@@ -927,16 +927,23 @@
 
     <!-- ================= ACCOUNT - C 類暫時保留 ================= -->
 
-    <div class="modal-backdrop vip-modal"
-         id="account-modal"
-         data-modal
-         hidden
-         aria-hidden="true">
 
-        <section class="vip-dialog"
-                 role="dialog"
-                 aria-modal="true"
-                 aria-labelledby="account-title">
+<!-- ================= ACCOUNT INFORMATION ================= -->
+
+<div class="modal-backdrop vip-modal"
+     id="account-modal"
+     data-modal
+     hidden
+     aria-hidden="true">
+
+    <section class="vip-dialog account-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="account-title">
+
+        <header class="account-header">
+
+            <h2 id="account-title">帳戶資料</h2>
 
             <button class="dialog-close"
                     type="button"
@@ -949,23 +956,192 @@
 
             </button>
 
-            <div class="dialog-icon">
+        </header>
 
-                <span class="material-symbols-outlined">
-                    person
-                </span>
+        <div class="account-content">
+
+            <!-- 基本帳戶資料 -->
+
+            <div class="account-profile">
+
+                <div class="account-avatar">
+
+                    <span data-account-avatar>?</span>
+
+                </div>
+
+                <div class="account-identity">
+
+                    <div class="account-name-row">
+
+                        <strong data-account-name>
+                            身分未確認
+                        </strong>
+
+                        <span class="account-badge"
+                              data-account-badge>
+                            UNKNOWN
+                        </span>
+
+                    </div>
+
+                    <p data-account-description>
+                        尚未取得會員顯示資料
+                    </p>
+
+                    <p data-account-uid hidden></p>
+
+                </div>
 
             </div>
 
-            <h2 id="account-title">
-                帳戶資料
-            </h2>
+            <!-- 帳戶統計 -->
 
-            <p class="dialog-description">
+            <div class="account-statistics">
 
-                帳戶名稱與統計資料將由登入狀態及後端服務提供。
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        casino
+                    </span>
+
+                    <strong data-account-chips>—</strong>
+
+                    <small>目前籌碼</small>
+
+                </div>
+
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        monitoring
+                    </span>
+
+                    <strong data-account-win-rate>—</strong>
+
+                    <small>歷史勝率</small>
+
+                </div>
+
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        style
+                    </span>
+
+                    <strong data-account-rounds>—</strong>
+
+                    <small>總對局數</small>
+
+                </div>
+
+            </div>
+
+            <!-- 歷史戰績 -->
+
+            <div class="account-option">
+
+                <div class="account-option-icon">
+
+                    <span class="material-symbols-outlined">
+                        history
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>歷史戰績查詢</strong>
+
+                    <small data-account-history-description>
+                        個人歷史紀錄尚未開放
+                    </small>
+
+                </div>
+
+                <button class="account-small-button"
+                        type="button"
+                        disabled>
+
+                    無法查詢
+
+                </button>
+
+            </div>
+
+            <!-- 訪客登入入口 -->
+
+            <div class="account-option"
+                 data-guest-option
+                 hidden>
+
+                <div class="account-option-icon">
+
+                    <span class="material-symbols-outlined">
+                        login
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>登入會員</strong>
+
+                    <small>使用會員帳戶進入遊戲</small>
+
+                </div>
+
+                <a class="gold-button account-small-button"
+                   href="login.html">
+
+                    登入
+
+                </a>
+
+            </div>
+
+            <!-- 會員登出入口 -->
+
+            <div class="account-option"
+                 data-member-option
+                 hidden>
+
+                <div class="account-option-icon logout-icon">
+
+                    <span class="material-symbols-outlined">
+                        logout
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>登出帳戶</strong>
+
+                    <small>等待後端登出服務</small>
+
+                </div>
+
+                <button class="account-small-button logout-button"
+                        type="button"
+                        disabled>
+
+                    登出
+
+                </button>
+
+            </div>
+
+            <p class="account-notice"
+               data-account-notice>
+
+                目前無法確認伺服器登入狀態。
 
             </p>
+
+        </div>
+
+        <footer class="account-footer">
 
             <button class="surface-button dialog-primary"
                     type="button"
@@ -975,9 +1151,84 @@
 
             </button>
 
-        </section>
+        </footer>
 
-    </div>
+    </section>
+
+</div>
+
+
+<!-- ================= SESSION EXPIRED ================= -->
+
+<div class="session-expired-overlay"
+     id="session-expired-modal"
+     hidden
+     aria-hidden="true">
+
+    <section class="vip-dialog session-expired-dialog"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="session-expired-title"
+             aria-describedby="session-expired-description">
+
+        <div class="session-expired-icon">
+
+            <span class="material-symbols-outlined">
+                lock_clock
+            </span>
+
+        </div>
+
+        <p class="dialog-eyebrow">
+            SESSION EXPIRED
+        </p>
+
+        <h2 id="session-expired-title">
+            登入狀態已失效
+        </h2>
+
+        <p class="dialog-description"
+           id="session-expired-description">
+
+            伺服器拒絕目前的會員驗證，
+            請重新登入後再繼續操作。
+
+        </p>
+
+        <div class="session-expired-notice">
+
+            <span class="material-symbols-outlined">
+                info
+            </span>
+
+            <p>
+                重新登入後，牌局與籌碼狀態將以伺服器回傳資料為準。
+            </p>
+
+        </div>
+
+        <a class="gold-button dialog-primary"
+           href="login.html">
+
+            <span class="material-symbols-outlined">
+                login
+            </span>
+
+            重新登入
+
+        </a>
+
+        <a class="surface-button dialog-primary"
+           href="index.html">
+
+            返回首頁
+
+        </a>
+
+    </section>
+
+</div>
+
 
     <!-- ================= LEAVE GAME ================= -->
 

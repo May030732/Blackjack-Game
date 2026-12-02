@@ -1,3 +1,4 @@
+
 import {
     setStatus,
     showToast,
@@ -8,6 +9,13 @@ import {
     getGameState,
     sendGameAction
 } from "../api/game-api.js";
+
+import {
+    initializeGameAccount,
+    updateAccountChips,
+    handleAccountError,
+    isSessionExpired
+} from "./game-account.js";
 
 
 /* ========================================
@@ -360,9 +368,7 @@ let nextRoundRequested = false;
 function formatNumber(value) {
 
     return Number.isSafeInteger(value)
-
         ? value.toLocaleString("zh-TW")
-
         : "—";
 
 }
@@ -391,9 +397,7 @@ function getAvailableChips() {
 
     return Number.isSafeInteger(chips) &&
         chips >= 0
-
         ? chips
-
         : null;
 
 }
@@ -403,7 +407,8 @@ function isGameBlocked() {
     return (
         busy ||
         connectionFailed ||
-        gameOverVisible
+        gameOverVisible ||
+        isSessionExpired()
     );
 
 }
@@ -483,20 +488,16 @@ function canBet() {
 
 }
 
-
 function getSelectedBet() {
 
     const value = betInput.valueAsNumber;
 
     return Number.isSafeInteger(value) &&
         value >= 0
-
         ? value
-
         : null;
 
 }
-
 
 function isValidBet() {
 
@@ -513,7 +514,6 @@ function isValidBet() {
 
 }
 
-
 function updateBetDisplay() {
 
     const bet = getSelectedBet();
@@ -522,7 +522,6 @@ function updateBetDisplay() {
         formatNumber(bet);
 
 }
-
 
 function setSelectedBet(value) {
 
@@ -613,11 +612,10 @@ function updateControls() {
         !isValidBet();
 
     refreshButton.disabled =
-        busy ||
-        connectionFailed ||
-        gameOverVisible;
+        isGameBlocked();
 
-    reconnectButton.disabled = busy;
+    reconnectButton.disabled =
+        busy || isSessionExpired();
 
     settlementNextButton.disabled =
         isGameBlocked() ||
@@ -897,7 +895,6 @@ function calculateHandScore(cards) {
 
 }
 
-
 function getDealerScore(state) {
 
     if (
@@ -1034,7 +1031,6 @@ function getChipChange(state) {
     return null;
 
 }
-
 
 function updateSettlementProfit(state) {
 
@@ -1196,9 +1192,7 @@ function updateSettlementDetail(
         const change = getChipChange(state);
 
         detail = change === 0
-
             ? "本局籌碼淨變化為 0。"
-
             : "本局結果為平手，籌碼依伺服器結算。";
 
     } else if (type === settlementTypes.blackjack) {
@@ -1289,41 +1283,42 @@ function closeNormalModals() {
 
 }
 
-
 function syncOverlayState() {
 
+    const expired = isSessionExpired();
+
     connectionOverlay.hidden =
-        !connectionFailed;
+        !connectionFailed || expired;
 
     connectionOverlay.setAttribute(
         "aria-hidden",
-        String(!connectionFailed)
+        String(!connectionFailed || expired)
     );
 
     gameOverModal.hidden =
-        !gameOverVisible;
+        !gameOverVisible || expired;
 
     gameOverModal.setAttribute(
         "aria-hidden",
         String(
             !gameOverVisible ||
-            connectionFailed
+            connectionFailed ||
+            expired
         )
     );
 
-    // 連線錯誤視窗優先於遊戲結束視窗。
-
-    gameOverModal.inert = connectionFailed;
-
-    // 阻止操作被遮罩覆蓋的遊戲介面。
+    gameOverModal.inert =
+        connectionFailed || expired;
 
     gameTable.inert =
         connectionFailed ||
-        gameOverVisible;
+        gameOverVisible ||
+        expired;
 
     if (
         connectionFailed ||
-        gameOverVisible
+        gameOverVisible ||
+        expired
     ) {
 
         closeNormalModals();
@@ -1352,16 +1347,12 @@ function updateGameOver(state) {
 
         gameOverTitle.textContent =
             outOfChips
-
                 ? "籌碼已用盡"
-
                 : "本次遊戲已結束";
 
         gameOverDescription.textContent =
             outOfChips
-
                 ? "目前剩餘籌碼為 0，本次遊戲已結束。"
-
                 : "目前牌局已結束，請返回首頁。";
 
         finalChips.textContent =
@@ -1374,7 +1365,8 @@ function updateGameOver(state) {
     if (
         gameOverVisible &&
         !previousVisible &&
-        !connectionFailed
+        !connectionFailed &&
+        !isSessionExpired()
     ) {
 
         gameOverModal.querySelector("a")?.focus();
@@ -1451,6 +1443,10 @@ function renderGameState(state) {
 
     currentChips.textContent =
         formatNumber(state.chips);
+
+    // 同步更新會員或訪客資訊視窗的籌碼。
+
+    updateAccountChips(state.chips);
 
     updateHandStatus(
         state,
@@ -1605,7 +1601,6 @@ function showConnectionFailure(message) {
 
 }
 
-
 function hideConnectionFailure() {
 
     connectionFailed = false;
@@ -1618,13 +1613,10 @@ function hideConnectionFailure() {
 
 }
 
-
 function setReconnectLoading(loading) {
 
     reconnectLabel.textContent = loading
-
         ? "重新連線中…"
-
         : "重新連線";
 
     connectionLoading.hidden = !loading;
@@ -1646,7 +1638,7 @@ async function updateGame(
     pendingPhase = null
 ) {
 
-    if (busy) {
+    if (busy || isSessionExpired()) {
 
         return;
 
@@ -1660,9 +1652,7 @@ async function updateGame(
 
     const previousChips =
         startingNewRound
-
             ? getAvailableChips()
-
             : null;
 
     busy = true;
@@ -1705,6 +1695,8 @@ async function updateGame(
 
         }
 
+        // 成功取得資料，只更新一次遊戲畫面。
+
         hideConnectionFailure();
 
         renderGameState(state);
@@ -1715,6 +1707,35 @@ async function updateGame(
         );
 
     } catch (error) {
+
+        // 保留完整錯誤資訊，方便開發時排查。
+
+        console.error(
+            "牌局更新失敗：",
+            error
+        );
+
+        // 會員 Session 失效處理。
+        // error 只能在 catch 區塊中使用。
+
+        if (handleAccountError(error)) {
+
+            chipsBeforeRound = null;
+
+            nextRoundRequested = false;
+
+            transitionStatus.hidden = true;
+
+            syncOverlayState();
+
+            setStatus(
+                "登入狀態已失效，請重新登入。",
+                "error"
+            );
+
+            return;
+
+        }
 
         // 不確定後端是否完成操作，
         // 因此清除可能失準的籌碼基準。
@@ -1728,9 +1749,7 @@ async function updateGame(
         const message =
             error instanceof Error &&
             error.message
-
                 ? error.message
-
                 : "無法更新牌局，請稍後再試。";
 
         showConnectionFailure(message);
@@ -1773,7 +1792,13 @@ async function updateGame(
 
         updateControls();
 
-        if (connectionFailed) {
+        if (isSessionExpired()) {
+
+            document.querySelector(
+                "#session-expired-modal a"
+            )?.focus();
+
+        } else if (connectionFailed) {
 
             reconnectButton.focus();
 
@@ -1970,26 +1995,18 @@ for (const button of actionButtons) {
             }
 
             const pendingPhase =
-
                 action === "bet"
-
                     ? "dealing"
-
                     : action === "stand"
-
                         ? "dealer-turn"
-
                         : null;
 
             updateGame(
-
                 () => sendGameAction(
                     action,
                     bet
                 ),
-
                 pendingPhase
-
             );
 
         }
@@ -2028,7 +2045,7 @@ reconnectButton.addEventListener(
     "click",
     async () => {
 
-        if (busy) {
+        if (busy || isSessionExpired()) {
 
             return;
 
@@ -2115,9 +2132,7 @@ settlementNextButton.addEventListener(
             behavior: window.matchMedia(
                 "(prefers-reduced-motion: reduce)"
             ).matches
-
                 ? "auto"
-
                 : "smooth",
 
             block: "center"
@@ -2231,7 +2246,6 @@ function initializeSettings() {
 
 }
 
-
 for (const button of themeButtons) {
 
     button.addEventListener(
@@ -2253,6 +2267,8 @@ for (const button of themeButtons) {
    ======================================== */
 
 initializeSettings();
+
+initializeGameAccount();
 
 updateControls();
 

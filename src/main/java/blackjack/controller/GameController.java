@@ -9,11 +9,13 @@ import blackjack.repository.HistoryRepository;
 
 import jakarta.servlet.http.HttpSession;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.dao.DataAccessException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,6 +31,27 @@ public class GameController {
 
     public GameController(HistoryRepository historyRepository) {
         this.historyRepository = historyRepository;
+    }
+
+    @PostMapping("/guest")
+    public ResponseEntity<?> startGuestGame(HttpSession session) {
+        synchronized (session) {
+            if (session.getAttribute("blackjackGame") instanceof BlackJackGame game) {
+                try {
+                    saveSettledRound(game, session);
+                } catch (DataAccessException e) {
+                    return ResponseEntity.internalServerError().body(Map.of(
+                            "error", "對局紀錄暫時無法儲存，請稍後再切換訪客模式。"));
+                }
+            }
+
+            // 結束原本的登入和牌局，讓牌桌建立新的訪客 session。
+            session.invalidate();
+
+            return ResponseEntity.status(HttpStatus.SEE_OTHER)
+                    .location(URI.create("/frontend/game.html"))
+                    .build();
+        }
     }
 
     @GetMapping("/state")
@@ -61,10 +84,10 @@ public class GameController {
                             return badRequest("目前無法下注，請確認牌局狀態和下注金額。");
                         }
 
-                        // 會員與訪客都需要這個數值，才能顯示本局籌碼淨變化。
+                        // 記下下注前的籌碼，供結算摘要使用。
                         session.setAttribute("roundStartingChips", chipsBeforeBet);
 
-                        // 會員另外記錄本局的身分，供歷史戰績存檔使用。
+                        // 記下這一局所屬的會員，供戰績存檔使用。
                         if (session.getAttribute("memberUid") instanceof Integer uid) {
                             session.setAttribute(
                                     "roundHistory",
@@ -90,7 +113,6 @@ public class GameController {
                     }
                 }
 
-                // 停牌、爆牌或開局 Blackjack 都可能在這裡完成結算。
                 saveSettledRound(game, session);
                 return ResponseEntity.ok(toView(game, session));
             } catch (DataAccessException e) {
@@ -122,7 +144,7 @@ public class GameController {
 
         historyRepository.save(record);
 
-        // 存檔成功後移除待寫入資料，避免重複新增同一筆歷史紀錄。
+        // 存檔成功後移除待寫入資料，避免重複寫入。
         session.removeAttribute("roundHistory");
     }
 
@@ -171,7 +193,6 @@ public class GameController {
             if (dealer.isCardVisible(i)) {
                 dealerCards.add(toCardView(dealerHand.get(i)));
             } else {
-                // 暗牌只回傳牌背所需的標記。
                 dealerCards.add(new CardView(null, null, true));
             }
         }
@@ -182,13 +203,19 @@ public class GameController {
         Integer chipChange = null;
 
         if (settled && result != null) {
-            // 結算後才提供莊家總點數，避免玩家回合透露底牌資訊。
             dealerScore = dealer.getHand().calculateScore();
 
             if (session.getAttribute("roundStartingChips") instanceof Integer startingChips) {
                 chipChange = chips - startingChips;
             }
         }
+
+        boolean memberLoggedIn = session.getAttribute("memberUid") instanceof Integer;
+        String memberName = memberLoggedIn
+                && session.getAttribute("memberName") instanceof String name
+                && !name.isBlank()
+                ? name
+                : null;
 
         return new GameView(
                 phase,
@@ -200,7 +227,9 @@ public class GameController {
                 game.getCurrentBet(),
                 chips,
                 dealerScore,
-                chipChange);
+                chipChange,
+                memberLoggedIn,
+                memberName);
     }
 
     private CardView toCardView(Card card) {
@@ -230,5 +259,7 @@ public class GameController {
             int currentBet,
             int chips,
             Integer dealerScore,
-            Integer chipChange) {}
+            Integer chipChange,
+            boolean memberLoggedIn,
+            String memberName) {}
 }

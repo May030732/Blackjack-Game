@@ -31,6 +31,7 @@
       </div>
       <a class="surface-button mt-6 rounded-lg px-4 py-3 text-center font-label-md" href="login.html">會員登入</a>
     </aside>
+
     <main class="w-full px-4 py-8 md:ml-72 md:px-8">
       <div class="mx-auto max-w-6xl">
         <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -41,11 +42,22 @@
           </div>
           <a class="gold-button rounded-lg px-5 py-3 font-label-md" href="game.html">返回遊戲</a>
         </header>
+
         <section class="mb-6 grid gap-4 sm:grid-cols-3" aria-label="歷史統計">
-          <div class="rounded-xl bg-surface-container-low p-5"><p class="font-label-sm text-outline">總對局數</p><p class="mt-2 font-headline-md text-primary">—</p></div>
-          <div class="rounded-xl bg-surface-container-low p-5"><p class="font-label-sm text-outline">歷史勝率</p><p class="mt-2 font-headline-md text-primary">—</p></div>
-          <div class="rounded-xl bg-surface-container-low p-5"><p class="font-label-sm text-outline">籌碼淨變化</p><p class="mt-2 font-headline-md text-secondary">—</p></div>
+          <div class="rounded-xl bg-surface-container-low p-5">
+            <p class="font-label-sm text-outline">總對局數</p>
+            <p class="mt-2 font-headline-md text-primary" data-history-total>—</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low p-5">
+            <p class="font-label-sm text-outline">歷史勝率</p>
+            <p class="mt-2 font-headline-md text-primary" data-history-win-rate>—</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low p-5">
+            <p class="font-label-sm text-outline">籌碼淨變化</p>
+            <p class="mt-2 font-headline-md text-secondary" data-history-chip-change>—</p>
+          </div>
         </section>
+
         <section class="rounded-xl bg-surface-container-lowest p-5 shadow-lg">
           <form id="history-search" class="flex flex-col gap-3 sm:flex-row">
             <label class="sr-only" for="history-query">搜尋歷史對局</label>
@@ -57,11 +69,20 @@
             <span data-status-message>歷史紀錄尚未連接後端服務。</span>
           </div>
         </section>
+
         <section class="mt-6 overflow-hidden rounded-xl bg-surface-container-lowest shadow-xl">
           <div class="overflow-x-auto">
             <table class="history-table w-full min-w-[720px] border-collapse text-left">
               <thead class="bg-surface-container">
-                <tr><th class="p-4">紀錄 ID</th><th class="p-4">下注金額</th><th class="p-4">玩家點數</th><th class="p-4">莊家點數</th><th class="p-4">結果</th><th class="p-4">遊戲時間</th></tr>
+                <tr>
+                  <th class="p-4" scope="col">紀錄 ID</th>
+                  <th class="p-4" scope="col">玩家名稱</th>
+                  <th class="p-4" scope="col">下注金額</th>
+                  <th class="p-4" scope="col">玩家點數</th>
+                  <th class="p-4" scope="col">莊家點數</th>
+                  <th class="p-4" scope="col">結果</th>
+                  <th class="p-4" scope="col">遊戲時間</th>
+                </tr>
               </thead>
               <tbody data-history-results></tbody>
             </table>
@@ -70,9 +91,11 @@
       </div>
     </main>
   </div>
+
   <div class="toast fixed bottom-8 left-1/2 z-50 flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl" role="status" aria-live="polite" data-toast>
     <span class="material-symbols-outlined text-primary" data-toast-icon>info</span><span data-toast-message></span>
   </div>
+
   <script type="module" src="js/pages/history.js"></script>
 </body>
 </html>

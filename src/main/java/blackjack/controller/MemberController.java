@@ -71,10 +71,11 @@ public class MemberController {
                     .body(Map.of("error", "會員姓名或密碼錯誤。"));
         }
 
-        // 把登入會員的 UID 保存在伺服器的 session。
+        // 登入成功後，將會員 ID 和名稱存進伺服器的 session。
         HttpSession session = request.getSession();
         request.changeSessionId();
         session.setAttribute("memberUid", uid);
+        session.setAttribute("memberName", username);
 
         return ResponseEntity.ok(Map.of("uid", uid, "username", username));
     }

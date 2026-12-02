@@ -101,15 +101,12 @@
           >下注</button>
         </div>
 
-        <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
+        <div class="mt-4 grid grid-cols-2 gap-2 sm:gap-4">
           <button class="game-action gold-button rounded-lg px-2 py-3 font-headline-sm disabled:cursor-not-allowed" type="button" data-game-action="hit" disabled>
             要牌 <span class="block font-label-sm">HIT</span>
           </button>
           <button class="game-action surface-button rounded-lg px-2 py-3 font-headline-sm" type="button" data-game-action="stand" disabled>
             停牌 <span class="block font-label-sm">STAND</span>
-          </button>
-          <button class="game-action surface-button rounded-lg px-2 py-3 font-headline-sm" type="button" data-game-action="double" disabled>
-            加注 <span class="block font-label-sm">DOUBLE</span>
           </button>
         </div>
       </div>
@@ -159,7 +156,9 @@
       </button>
       <span class="material-symbols-outlined text-4xl text-primary">person</span>
       <h2 class="mt-2 font-headline-md text-primary" id="account-title">帳戶資料</h2>
-      <p class="mt-3 text-body-md text-on-surface-variant">帳戶名稱與統計資料將由登入狀態及後端服務提供。</p>
+      <p class="mt-3 text-body-md text-on-surface-variant">
+        玩家名稱：<strong data-account-name>—</strong>
+      </p>
       <button class="surface-button mt-5 w-full rounded-lg py-3 font-label-md" type="button" data-modal-close>關閉</button>
     </section>
   </div>

@@ -50,6 +50,7 @@ const dealerCards = document.querySelector("[data-dealer-cards]");
 const playerCards = document.querySelector("[data-player-cards]");
 const currentBet = document.querySelector("[data-current-bet]");
 const currentChips = document.querySelector("[data-current-chips]");
+const accountName = document.querySelector("[data-account-name]");
 
 const settlementPanel = document.querySelector("[data-settlement-panel]");
 const settlementTitle = settlementPanel?.querySelector("[data-settlement-title]");
@@ -170,6 +171,17 @@ function renderGameState(state) {
 
   if (currentChips) {
     currentChips.textContent = state.chips ?? "—";
+  }
+
+  // 用後端回傳的登入狀態更新帳戶視窗。
+  if (accountName) {
+    if (state.memberLoggedIn === true) {
+      accountName.textContent = state.memberName ?? "名稱尚未取得";
+    } else if (state.memberLoggedIn === false) {
+      accountName.textContent = "訪客";
+    } else {
+      accountName.textContent = "帳戶狀態尚未取得";
+    }
   }
 
   availableActions = new Set(state.availableActions ?? []);

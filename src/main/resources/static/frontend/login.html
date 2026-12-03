@@ -1,59 +1,411 @@
+
 <!DOCTYPE html>
 <html class="dark" lang="zh-Hant">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#00180a">
-  <title>會員登入｜BLACKJACK 21</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script src="css/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00180a">
+
+    <title>會員登入｜BLACKJACK 21</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./css/tailwind.config.js"></script>
+
+    <!-- 共用 CSS -->
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/auth.css">
+
+    <!-- 登入頁面專屬 CSS -->
+    <link rel="stylesheet" href="./css/login.css">
+
 </head>
-<body class="auth-shell flex min-h-screen flex-col items-center justify-center px-4 py-8 text-on-surface">
-  <a class="surface-button absolute left-5 top-5 flex items-center gap-2 rounded-full px-4 py-2 font-label-md" href="index.html">
-    <span class="material-symbols-outlined text-primary">west</span>返回首頁
-  </a>
-  <main class="auth-card relative w-full max-w-md rounded-2xl p-7 sm:p-10">
-    <header class="mb-7 text-center">
-      <div class="mb-3 text-4xl text-primary" aria-hidden="true">♠ ♥</div>
-      <p class="font-label-sm tracking-[0.3em] text-primary-fixed-dim">BLACKJACK 21</p>
-      <h1 class="mt-2 font-headline-md text-primary">會員登入</h1>
-      <p class="mt-2 font-body-md text-on-surface-variant">登入帳戶，繼續你的二十一點遊戲</p>
-    </header>
-    <form id="login-form" class="flex flex-col gap-5">
-      <label class="flex flex-col gap-2 font-label-md text-on-surface-variant" for="username">
-        會員名稱
-        <input class="auth-input h-12 rounded-lg px-4 font-body-md text-on-surface placeholder:text-outline focus:outline-none" autocomplete="username" id="username" name="username" placeholder="請輸入會員名稱" required minlength="4" maxlength="16">
-      </label>
-      <label class="flex flex-col gap-2 font-label-md text-on-surface-variant" for="password">
-        密碼
-        <span class="relative flex">
-          <input class="auth-input h-12 w-full rounded-lg px-4 pr-12 font-body-md text-on-surface placeholder:text-outline focus:outline-none" autocomplete="current-password" id="password" name="password" type="password" placeholder="請輸入密碼" required minlength="6">
-          <button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary-fixed-dim" id="toggle-password" type="button" aria-label="顯示密碼" aria-pressed="false">
-            <span class="material-symbols-outlined" data-password-icon>visibility</span>
-          </button>
+
+<body class="login-page auth-shell">
+
+    <main class="login-stage">
+
+        <!-- 背景光暈 -->
+        <div class="login-background"
+             aria-hidden="true"></div>
+
+        <!-- 金色裝飾外框 -->
+        <div class="login-frame"
+             aria-hidden="true">
+
+            <div class="login-frame-row">
+
+                <span>
+                    ✦ SALON PRIVÉ N° 21
+                </span>
+
+                <span>
+                    TABLE DE HAUTE GAMME ✦
+                </span>
+
+            </div>
+
+            <div class="login-frame-row">
+
+                <span>
+                    MONTE CARLO · BLACKJACK
+                </span>
+
+                <span>
+                    BLACKJACK 21 · ACADEMIC PROJECT
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- 返回首頁 -->
+        <header class="login-navigation">
+
+            <a class="login-back surface-button"
+               href="./index.html">
+
+                <span class="material-symbols-outlined"
+                      aria-hidden="true">
+
+                    west
+
+                </span>
+
+                <span>
+                    返回首頁 / BACK TO HOME
+                </span>
+
+            </a>
+
+        </header>
+
+        <!-- 中央登入區域 -->
+        <div class="login-content">
+
+            <section class="login-card auth-card"
+                     aria-labelledby="login-title">
+
+                <!-- 品牌標誌及標題 -->
+                <header class="login-header">
+
+                    <!-- 交疊撲克牌 Logo -->
+                    <div class="login-logo"
+                         aria-hidden="true">
+
+                        <!-- 黑桃 A -->
+                        <div class="playing-card login-logo-card login-logo-ace">
+
+                            <div class="login-card-index">
+                                <span>A</span>
+                                <small>♠</small>
+                            </div>
+
+                            <span class="login-card-suit">
+                                ♠
+                            </span>
+
+                            <div class="login-card-index login-card-index-bottom">
+                                <span>A</span>
+                                <small>♠</small>
+                            </div>
+
+                        </div>
+
+                        <!-- 紅心 K -->
+                        <div class="playing-card is-red login-logo-card login-logo-king">
+
+                            <div class="login-card-index">
+                                <span>K</span>
+                                <small>♥</small>
+                            </div>
+
+                            <span class="login-card-suit">
+                                ♥
+                            </span>
+
+                            <div class="login-card-index login-card-index-bottom">
+                                <span>K</span>
+                                <small>♥</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <span class="login-brand">
+                        BLACKJACK 21
+                    </span>
+
+                    <h1 id="login-title">
+                        會員登入
+                    </h1>
+
+                    <p class="login-subtitle">
+                        登入帳戶，繼續你的二十一點遊戲
+                    </p>
+
+                </header>
+
+                <!-- 登入失敗提示區 -->
+                <!-- 預設隱藏，只有實際發生錯誤時才顯示 -->
+                <div class="login-error-banner"
+                     id="error-banner"
+                     role="alert"
+                     hidden>
+
+                    <span class="material-symbols-outlined login-error-icon"
+                          aria-hidden="true">
+
+                        error
+
+                    </span>
+
+                    <span id="error-message">
+                        會員名稱或密碼錯誤，請重新確認
+                    </span>
+
+                </div>
+
+                <!-- 登入表單 -->
+                <form id="login-form"
+                      class="login-form">
+
+                    <!-- 會員名稱 -->
+                    <div class="login-field">
+
+                        <label class="login-label"
+                               for="username">
+
+                            <span class="login-label-dot"></span>
+
+                            會員名稱
+
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="material-symbols-outlined login-input-icon"
+                                  aria-hidden="true">
+
+                                person
+
+                            </span>
+
+                            <input class="auth-input login-input"
+                                   id="username"
+                                   name="username"
+                                   type="text"
+                                   autocomplete="username"
+                                   placeholder="請輸入會員名稱"
+                                   required
+                                   minlength="4"
+                                   maxlength="16"
+                                   aria-describedby="username-error">
+
+                        </div>
+
+                        <p class="login-field-error"
+                           id="username-error"
+                           aria-live="polite"
+                           hidden>
+
+                            請輸入有效的會員名稱
+
+                        </p>
+
+                    </div>
+
+                    <!-- 密碼 -->
+                    <div class="login-field">
+
+                        <label class="login-label"
+                               for="password">
+
+                            <span class="login-label-dot"></span>
+
+                            密碼
+
+                        </label>
+
+                        <div class="login-input-wrapper">
+
+                            <span class="material-symbols-outlined login-input-icon"
+                                  aria-hidden="true">
+
+                                lock
+
+                            </span>
+
+                            <input class="auth-input login-input login-password-input"
+                                   id="password"
+                                   name="password"
+                                   type="password"
+                                   autocomplete="current-password"
+                                   placeholder="請輸入密碼"
+                                   required
+                                   minlength="6"
+                                   aria-describedby="password-error">
+
+                            <!-- 顯示／隱藏密碼 -->
+                            <button class="login-password-toggle"
+                                    id="toggle-password"
+                                    type="button"
+                                    aria-label="顯示或隱藏密碼"
+                                    aria-pressed="false">
+
+                                <span class="material-symbols-outlined"
+                                      data-password-icon>
+
+                                    visibility
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <p class="login-field-error"
+                           id="password-error"
+                           aria-live="polite"
+                           hidden>
+
+                            請輸入至少 6 個字元的密碼
+
+                        </p>
+
+                    </div>
+
+                    <!-- 登入按鈕 -->
+                    <button class="gold-button login-submit"
+                            id="login-submit"
+                            type="submit">
+
+                        <!-- 正常按鈕內容 -->
+                        <span class="login-button-content"
+                              id="login-button-content">
+
+                            <span class="login-button-title">
+                                登入遊戲
+                            </span>
+
+                            <span class="login-button-english">
+                                LOGIN
+                            </span>
+
+                        </span>
+
+                        <!-- Loading 狀態 -->
+                        <span class="login-loading"
+                              id="login-loading"
+                              hidden>
+
+                            <span class="login-spinner"
+                                  aria-hidden="true"></span>
+
+                            <span>正在驗證會員身分...</span>
+
+                        </span>
+
+                    </button>
+
+                </form>
+
+                <!-- 註冊入口 -->
+                <div class="login-register-link">
+
+                    還沒有帳號？
+
+                    <a href="./register.html">
+
+                        立即註冊 (CREATE ACCOUNT)
+
+                    </a>
+
+                </div>
+
+                <!-- 裝飾分隔線 -->
+                <div class="login-divider"
+                     aria-hidden="true">
+
+                    <span class="login-divider-line"></span>
+
+                    <span class="login-divider-suits">
+                        ♠ ♦ ♣
+                    </span>
+
+                    <span class="login-divider-line"></span>
+
+                </div>
+
+                <!-- 訪客入口 -->
+                <a class="surface-button login-guest"
+                   href="./game.html">
+
+                    <span class="material-symbols-outlined"
+                          aria-hidden="true">
+
+                        token
+
+                    </span>
+
+                    <span>
+                        以訪客身分遊玩 (PLAY AS GUEST)
+                    </span>
+
+                </a>
+
+            </section>
+
+            <!-- 學術用途聲明 -->
+            <footer class="login-footer">
+
+                <p>
+                    BLACKJACK 21 · Java Object-Oriented Programming Project
+                </p>
+
+                <p>
+                    純學術模擬娛樂系統 · 無任何現金交易
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- 共用 Toast 通知 -->
+    <div class="toast login-toast"
+         role="status"
+         aria-live="polite"
+         data-toast>
+
+        <span class="material-symbols-outlined login-toast-icon"
+              data-toast-icon>
+
+            info
+
         </span>
-      </label>
-      <button class="gold-button mt-2 flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 font-headline-sm font-bold shadow-lg disabled:cursor-wait disabled:opacity-60" type="submit">
-        <span class="material-symbols-outlined">login</span>登入遊戲
-      </button>
-    </form>
-    <div class="my-6 flex items-center gap-3 text-primary/50"><span class="h-px flex-1 bg-primary/20"></span>♠ ♦ ♣<span class="h-px flex-1 bg-primary/20"></span></div>
-    <p class="text-center font-body-md text-on-surface-variant">還沒有帳號？ <a class="text-primary underline-offset-4 hover:underline" href="register.html">立即註冊</a></p>
-    <a class="surface-button mt-5 flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-label-md" href="game.html">
-      <span class="material-symbols-outlined text-primary">casino</span>以訪客身分遊玩
-    </a>
-    <p class="mt-6 text-center font-body-sm text-outline">登入功能需連接後端 API 後啟用。</p>
-  </main>
-  <div class="toast fixed bottom-8 left-1/2 z-50 flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl" role="status" aria-live="polite" data-toast>
-    <span class="material-symbols-outlined text-primary" data-toast-icon>info</span><span data-toast-message></span>
-  </div>
-  <script type="module" src="js/pages/login.js"></script>
+
+        <span data-toast-message></span>
+
+    </div>
+
+    <!-- 登入頁面 JavaScript -->
+    <script type="module" src="./js/pages/login.js"></script>
+
 </body>
+
 </html>

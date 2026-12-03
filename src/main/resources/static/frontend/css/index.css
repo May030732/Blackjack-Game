@@ -1,0 +1,1025 @@
+
+/* ========================================
+   BLACKJACK 21 - Home Page
+   ======================================== */
+
+/* ---------- 首頁基礎設定 ---------- */
+
+.home-page {
+    --home-primary: #ffd682;
+    --home-gold: #e5b95c;
+    --home-gold-light: #ffdea1;
+    --home-gold-dim: #edc062;
+    --home-secondary: #97d4aa;
+    --home-surface: #00180a;
+    --home-text: #c5eccf;
+    --home-serif: "Noto Serif", serif;
+    --home-sans: "Noto Sans", sans-serif;
+
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--home-surface);
+    color: var(--home-text);
+
+    font-family: var(--home-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+    box-sizing: border-box;
+}
+
+.home-page a {
+    text-decoration: none;
+}
+
+.home-page ::selection {
+    background: var(--home-primary);
+    color: #402d00;
+}
+
+
+/* ---------- 頁面背景 ---------- */
+
+.home-stage {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 40px 16px;
+
+    overflow: hidden;
+}
+
+.home-background,
+.home-texture,
+.home-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.home-background {
+    z-index: -3;
+}
+
+.home-texture {
+    z-index: -2;
+    opacity: 0.2;
+}
+
+.home-vignette {
+    z-index: -1;
+}
+
+
+/* ---------- 金色裝飾邊框 ---------- */
+
+.home-frame {
+    position: absolute;
+    inset: 40px;
+
+    padding: 4px;
+
+    border: 1px solid rgba(255, 214, 130, 0.3);
+    border-radius: 8px;
+
+    background: rgba(0, 18, 7, 0.12);
+
+    box-shadow:
+        0 0 28px rgba(0, 0, 0, 0.4),
+        inset 0 0 24px rgba(0, 18, 7, 0.5);
+
+    pointer-events: none;
+}
+
+.home-frame-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid rgba(255, 214, 130, 0.08);
+    border-radius: 5px;
+}
+
+.frame-corner {
+    position: absolute;
+
+    color: rgba(255, 214, 130, 0.4);
+    font-size: 18px;
+}
+
+.frame-corner.top-left {
+    top: 8px;
+    left: 8px;
+}
+
+.frame-corner.top-right {
+    top: 8px;
+    right: 8px;
+}
+
+.frame-corner.bottom-left {
+    bottom: 8px;
+    left: 8px;
+}
+
+.frame-corner.bottom-right {
+    bottom: 8px;
+    right: 8px;
+}
+
+.frame-watermark {
+    position: absolute;
+    top: 50%;
+
+    color: rgba(255, 214, 130, 0.2);
+
+    font-family: var(--home-serif);
+    font-size: 18px;
+    font-weight: 600;
+
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+}
+
+.watermark-left {
+    left: 24px;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.watermark-right {
+    right: 24px;
+    transform: translateY(-50%);
+}
+
+
+/* ---------- 主要內容容器 ---------- */
+
+.home-content {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 896px;
+    min-height: 820px;
+
+    margin: 0 auto;
+    padding: 16px 0;
+
+    text-align: center;
+}
+
+
+/* ---------- VIP 標誌 ---------- */
+
+.vip-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 6px 20px;
+
+    background: rgba(0, 33, 16, 0.75);
+
+    border-radius: 999px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+.vip-label {
+    color: var(--home-secondary);
+
+    font-family: var(--home-serif);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.22em;
+}
+
+.vip-light {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: var(--home-primary);
+    border-radius: 50%;
+
+    animation: home-pulse 2s ease-in-out infinite;
+}
+
+@keyframes home-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+
+/* ---------- 主視覺 ---------- */
+
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    margin-top: 16px;
+}
+
+
+/* ---------- 撲克牌容器 ---------- */
+
+.hero-cards {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 320px;
+    height: 256px;
+
+    perspective: 1200px;
+    user-select: none;
+}
+
+.hero-card {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 160px;
+    height: 240px;
+
+    padding: 10px;
+
+    border-radius: 7px;
+    background: #fcfaf2;
+
+    cursor: default;
+
+    transition: transform 500ms ease-out;
+}
+
+
+/* ---------- 黑桃 A ---------- */
+
+.ace-card {
+    z-index: 1;
+
+    color: #1c1e21;
+
+    transform: translateX(-40px) rotate(-12deg);
+
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.5),
+        0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.ace-card:hover {
+    transform: translate(-40px, -8px) rotate(-14deg);
+}
+
+
+/* ---------- 紅心 K ---------- */
+
+.king-card {
+    z-index: 2;
+
+    color: #c92a2a;
+
+    transform: translateX(32px) rotate(8deg);
+
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.55),
+        0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.king-card:hover {
+    transform: translate(32px, -8px) rotate(10deg);
+}
+
+
+/* ---------- 撲克牌角落點數 ---------- */
+
+.card-index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 20px;
+
+    font-family: var(--home-serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-index small {
+    margin-top: 2px;
+
+    font-size: 12px;
+}
+
+.card-index-bottom {
+    align-self: flex-end;
+    transform: rotate(180deg);
+}
+
+
+/* ---------- 黑桃 A 中央圖案 ---------- */
+
+.ace-emblem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ace-symbol {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 64px;
+    line-height: 1;
+}
+
+.ace-verified {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--home-gold-dim);
+
+    font-size: 20px;
+    opacity: 0.25;
+}
+
+.royal-label {
+    margin-top: 4px;
+
+    color: #4e4637;
+
+    font-family: var(--home-serif);
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.2em;
+}
+
+
+/* ---------- 紅心 K 中央圖案 ---------- */
+
+.king-medallion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 112px;
+    height: 144px;
+
+    margin: 4px auto;
+    padding: 6px;
+
+    border: 1px solid rgba(201, 42, 42, 0.2);
+    border-radius: 4px;
+
+    background: #fcfaf2;
+
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.king-rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    font-family: var(--home-serif);
+    font-size: 10px;
+
+    opacity: 0.6;
+}
+
+.king-rail small {
+    color: #9a8f7e;
+
+    font-family: monospace;
+    font-size: 8px;
+
+    letter-spacing: 0.1em;
+}
+
+.king-rail-bottom {
+    transform: rotate(180deg);
+}
+
+.king-crest {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+}
+
+.king-crest svg {
+    width: 100%;
+    height: 100%;
+}
+
+.king-label {
+    position: absolute;
+    bottom: -4px;
+
+    color: #a67c2e;
+
+    font-family: var(--home-serif);
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+
+/* ---------- BLACKJACK 21 標題 ---------- */
+
+.hero-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 24px;
+}
+
+.hero-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 0;
+
+    font-family: var(--home-serif);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.title-blackjack {
+    font-size: 68px;
+    letter-spacing: 0.14em;
+
+    background: linear-gradient(
+        180deg,
+        #fff0c8,
+        #ffd682,
+        #e5b95c
+    );
+
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.8));
+}
+
+.title-number {
+    font-size: 76px;
+
+    background: linear-gradient(
+        45deg,
+        #ffdea1,
+        #edc062,
+        #ffffff
+    );
+
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    filter: drop-shadow(
+        0 4px 18px rgba(229, 185, 92, 0.45)
+    );
+}
+
+
+/* ---------- 標題裝飾 ---------- */
+
+.title-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 320px;
+    max-width: 100%;
+
+    margin-top: 12px;
+
+    color: var(--home-primary);
+
+    font-size: 12px;
+    letter-spacing: 0.1em;
+
+    opacity: 0.7;
+}
+
+.ornament-line {
+    flex: 1;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--home-primary)
+    );
+}
+
+.ornament-right {
+    transform: rotate(180deg);
+}
+
+.hero-subtitle {
+    margin: 12px 0 0;
+
+    color: rgba(197, 236, 207, 0.9);
+
+    font-family: var(--home-serif);
+    font-size: 24px;
+    font-weight: 500;
+
+    letter-spacing: 0.24em;
+}
+
+
+/* ---------- 操作選單 ---------- */
+
+.home-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    max-width: 360px;
+
+    margin-top: 32px;
+    margin-bottom: 16px;
+}
+
+.home-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 62px;
+
+    padding: 8px 24px;
+
+    border-radius: 7px;
+
+    font-family: var(--home-serif);
+
+    transition:
+        background 300ms ease,
+        box-shadow 300ms ease,
+        filter 300ms ease,
+        transform 150ms ease;
+}
+
+.home-action:active {
+    transform: scale(0.98);
+}
+
+.action-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    letter-spacing: 0.16em;
+}
+
+.action-main .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.action-english {
+    margin-top: 2px;
+
+    font-family: var(--home-serif);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.22em;
+}
+
+
+/* ---------- 會員登入按鈕 ---------- */
+
+.action-login {
+    min-height: 64px;
+
+    color: #143723;
+
+    border: 1px solid #ffdea1;
+
+    background: linear-gradient(
+        180deg,
+        #f8dfa0,
+        #e5b95c,
+        #c99c3b
+    );
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.action-login .action-main {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.action-login .action-english {
+    color: #402d00;
+}
+
+.action-login:hover {
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 0 24px rgba(229, 185, 92, 0.45),
+        0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ---------- 訪客與歷史紀錄按鈕 ---------- */
+
+.action-secondary {
+    color: var(--home-primary);
+
+    background: rgba(1, 37, 19, 0.9);
+
+    border: 1px solid rgba(229, 185, 92, 0.12);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.action-secondary .action-english {
+    color: rgba(151, 212, 170, 0.8);
+}
+
+.action-secondary:hover {
+    color: var(--home-gold-light);
+
+    background: #193b27;
+
+    box-shadow: 0 0 20px rgba(30, 107, 67, 0.4);
+}
+
+
+/* ---------- 訪客模式提示 ---------- */
+
+.guest-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: rgba(151, 212, 170, 0.7);
+
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.guest-notice .material-symbols-outlined {
+    font-size: 13px;
+}
+
+
+/* ---------- 操作區分隔線 ---------- */
+
+.action-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 2px 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--home-primary),
+        transparent
+    );
+
+    opacity: 0.3;
+}
+
+
+/* ---------- 建立會員帳號 ---------- */
+
+.action-register {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 0;
+
+    color: var(--home-gold-dim);
+
+    font-family: var(--home-serif);
+
+    transition: color 200ms ease;
+}
+
+.register-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    font-size: 15px;
+    letter-spacing: 0.14em;
+}
+
+.register-main .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.register-english {
+    margin-top: 2px;
+
+    color: rgba(151, 212, 170, 0.7);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.24em;
+}
+
+.action-register:hover {
+    color: var(--home-primary);
+}
+
+.action-register:hover .register-main {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* ---------- 頁尾 ---------- */
+
+.home-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    width: 100%;
+
+    margin-top: 16px;
+}
+
+.footer-project {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: rgba(151, 212, 170, 0.6);
+
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+.footer-brand {
+    color: rgba(255, 214, 130, 0.8);
+
+    font-family: var(--home-serif);
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+}
+
+.footer-disclaimer {
+    margin: 0;
+
+    color: rgba(151, 212, 170, 0.4);
+
+    font-size: 11px;
+    letter-spacing: 0.05em;
+}
+
+
+/* ---------- Toast 提示 ---------- */
+
+.home-toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: max-content;
+    max-width: calc(100vw - 32px);
+
+    padding: 12px 24px;
+
+    color: var(--home-text);
+
+    background: rgba(13, 48, 29, 0.95);
+    border-radius: 8px;
+
+    font-size: 14px;
+    letter-spacing: 0.05em;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+}
+
+.home-toast [data-toast-icon] {
+    color: var(--home-primary);
+    font-size: 20px;
+}
+
+
+/* ---------- 鍵盤操作 ---------- */
+
+.home-page a:focus-visible {
+    outline: 2px solid var(--home-primary);
+    outline-offset: 4px;
+}
+
+
+/* ---------- 響應式設計 ---------- */
+
+@media (max-width: 1279px) {
+
+    .frame-watermark {
+        display: none;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .home-stage {
+        padding: 32px 24px;
+    }
+
+    .home-frame {
+        inset: 16px;
+    }
+
+    .home-content {
+        min-height: 760px;
+    }
+
+    .hero-cards {
+        width: 288px;
+        height: 224px;
+    }
+
+    .hero-card {
+        width: 144px;
+        height: 208px;
+    }
+
+    .ace-symbol {
+        font-size: 48px;
+    }
+
+    .king-medallion {
+        width: 96px;
+        height: 128px;
+    }
+
+    .king-crest {
+        width: 64px;
+        height: 64px;
+    }
+
+    .title-blackjack {
+        font-size: clamp(25px, 7.5vw, 56px);
+    }
+
+    .title-number {
+        font-size: clamp(32px, 9vw, 62px);
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        letter-spacing: 0.16em;
+    }
+
+    .title-ornament {
+        width: 256px;
+    }
+
+    .home-actions {
+        max-width: 320px;
+    }
+
+    .footer-disclaimer {
+        line-height: 1.8;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .home-stage {
+        padding: 32px 28px;
+    }
+
+    .vip-badge {
+        gap: 8px;
+        padding: 6px 10px;
+    }
+
+    .vip-label {
+        font-size: 8px;
+        letter-spacing: 0.12em;
+    }
+
+    .hero-title {
+        gap: 6px;
+    }
+
+    .title-blackjack {
+        letter-spacing: 0.08em;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
+
+    .footer-project {
+        font-size: 10px;
+    }
+
+    .footer-disclaimer {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ---------- 減少動畫偏好 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

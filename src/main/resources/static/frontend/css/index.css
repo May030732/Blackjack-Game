@@ -1,4 +1,3 @@
-
 /* ========================================
    BLACKJACK 21 - Home Page
    ======================================== */
@@ -694,7 +693,7 @@
 }
 
 
-/* ---------- 訪客與歷史紀錄按鈕 ---------- */
+/* ---------- 訪客遊玩按鈕 ---------- */
 
 .action-secondary {
     color: var(--home-primary);
@@ -716,25 +715,6 @@
     background: #193b27;
 
     box-shadow: 0 0 20px rgba(30, 107, 67, 0.4);
-}
-
-
-/* ---------- 訪客模式提示 ---------- */
-
-.guest-notice {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-
-    color: rgba(151, 212, 170, 0.7);
-
-    font-size: 11px;
-    letter-spacing: 0.04em;
-}
-
-.guest-notice .material-symbols-outlined {
-    font-size: 13px;
 }
 
 

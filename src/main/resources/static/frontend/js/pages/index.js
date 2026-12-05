@@ -1,11 +1,13 @@
-
 import { showToast } from "../common/ui.js";
 import { setGuestMode } from "../common/auth-state.js";
+
+
 /* ========================================
    BLACKJACK 21 - Home Page
    ======================================== */
 
 
+// 設定訪客身分
 const guestButton = document.querySelector(
     "[data-guest-entry]"
 );
@@ -13,6 +15,7 @@ const guestButton = document.querySelector(
 guestButton?.addEventListener("click", () => {
     setGuestMode();
 });
+
 
 // 各入口的操作提示
 const actionFeedback = {
@@ -25,11 +28,6 @@ const actionFeedback = {
     guest: {
         message: "正以訪客身份載入虛擬賭桌...",
         icon: "casino"
-    },
-
-    history: {
-        message: "正在前往歷史對局紀錄...",
-        icon: "history"
     },
 
     register: {

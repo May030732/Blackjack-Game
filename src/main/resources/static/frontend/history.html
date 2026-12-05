@@ -1,245 +1,432 @@
-
 <!DOCTYPE html>
 <html lang="zh-TW" class="dark">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BLACKJACK 21 | 歷史對局紀錄</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap">
+    <title>BLACKJACK 21 | 個人歷史對局紀錄</title>
 
-    <link rel="stylesheet" href="/frontend/css/history.css">
-    <script type="module" src="/frontend/js/pages/history.js"></script>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap">
+
+    <link rel="stylesheet"
+          href="/frontend/css/history.css">
+
+    <script type="module"
+            src="/frontend/js/pages/history.js">
+    </script>
+
 </head>
 
 <body class="history-page">
 
-    <!-- 1. 左側導覽列 -->
+    <!-- ======================================
+         1. 左側導覽列
+         ====================================== -->
+
     <aside class="sidebar">
+
         <div>
+
             <div class="brand">
+
                 <span class="material-symbols-outlined">
                     playing_cards
                 </span>
 
                 <div>
+
                     <strong>BLACKJACK 21</strong>
+
                     <small>Sovereign Salon Privé</small>
+
                 </div>
+
             </div>
 
-            <p class="eyebrow nav-label">會員貴賓專區</p>
+            <p class="eyebrow nav-label">
+                會員貴賓專區
+            </p>
 
             <nav>
-                <a href="history.html" aria-current="page">
-                    <span class="material-symbols-outlined">history</span>
+
+                <a href="history.html"
+                   aria-current="page">
+
+                    <span class="material-symbols-outlined">
+                        history
+                    </span>
+
                     歷史對局紀錄
+
                 </a>
 
                 <span class="nav-disabled">
-                    <span class="material-symbols-outlined">query_stats</span>
+
+                    <span class="material-symbols-outlined">
+                        query_stats
+                    </span>
+
                     牌局統計與勝率
+
                 </span>
 
                 <span class="nav-disabled">
-                    <span class="material-symbols-outlined">toll</span>
+
+                    <span class="material-symbols-outlined">
+                        toll
+                    </span>
+
                     注碼變動明細
+
                 </span>
 
                 <span class="nav-disabled">
-                    <span class="material-symbols-outlined">workspace_premium</span>
+
+                    <span class="material-symbols-outlined">
+                        workspace_premium
+                    </span>
+
                     尊榮會籍狀態
+
                 </span>
+
             </nav>
+
         </div>
 
         <div class="seat">
+
             <div>
-                當前貴賓席次
-                <strong>—</strong>
+
+                會員名稱
+
+                <strong id="sidebarMemberName">
+                    —
+                </strong>
+
             </div>
 
             <div>
-                籌碼餘額
-                <strong>—</strong>
+
+                會員 UID
+
+                <strong id="sidebarMemberUid">
+                    —
+                </strong>
+
             </div>
+
         </div>
+
     </aside>
+
 
     <div class="workspace">
 
-        <!-- 2. 頂部資訊列 -->
+        <!-- ======================================
+             2. 頂部資訊列
+             ====================================== -->
+
         <header class="topbar">
+
             <span class="salon">
                 ● MONTE CARLO VIP SALON 01
             </span>
 
             <div class="top-actions">
+
                 <button type="button" disabled>
-                    <span class="material-symbols-outlined">tune</span>
+
+                    <span class="material-symbols-outlined">
+                        tune
+                    </span>
+
                     桌況篩選
+
                 </button>
 
                 <button type="button" disabled>
-                    <span class="material-symbols-outlined">file_download</span>
+
+                    <span class="material-symbols-outlined">
+                        file_download
+                    </span>
+
                     匯出報表
+
                 </button>
 
                 <div class="identity">
+
                     <div>
-                        會員貴賓專區
-                        <small>登入身分尚未取得</small>
+
+                        <span id="historyMemberName">
+                            會員貴賓專區
+                        </span>
+
+                        <small id="historyMemberUid">
+                            登入身分尚未取得
+                        </small>
+
                     </div>
 
                     <span class="avatar material-symbols-outlined">
                         person
                     </span>
+
                 </div>
+
             </div>
+
         </header>
+
 
         <main>
 
-            <!-- 3. 頁面標題 -->
+            <!-- ======================================
+                 3. 頁面標題
+                 ====================================== -->
+
             <header class="page-heading">
+
                 <div class="heading-group">
+
                     <span class="spade">♠</span>
 
                     <div>
+
                         <h1>
-                            歷史對局紀錄
+
+                            個人歷史對局紀錄
+
                             <small>GAME HISTORY</small>
+
                         </h1>
 
                         <p>
-                            查看過往遊戲結果與籌碼變化，回顧每一局廿一點之戰略沉積
+                            查看個人遊戲結果、歷史勝率與籌碼變化，
+                            回顧每一局廿一點的遊戲紀錄。
                         </p>
+
                     </div>
+
                 </div>
 
                 <a class="back" href="game.html">
-                    <span class="material-symbols-outlined">arrow_back</span>
+
+                    <span class="material-symbols-outlined">
+                        arrow_back
+                    </span>
+
                     返回遊戲
+
                 </a>
+
             </header>
 
-            <!-- 4. 統計資訊 -->
-            <section class="summary" aria-label="查詢結果統計">
+
+            <!-- ======================================
+                 4. 統計資訊
+                 ====================================== -->
+
+            <section class="summary"
+                     aria-label="個人歷史紀錄統計">
 
                 <article>
+
                     <div class="card-heading">
-                        <span class="material-symbols-outlined">style</span>
+
+                        <span class="material-symbols-outlined">
+                            style
+                        </span>
+
                         <small>ROUND COUNT</small>
+
                     </div>
 
                     <strong id="roundCount">—</strong>
-                    <p>查詢對戰局數</p>
+
+                    <p>總對戰局數</p>
+
                 </article>
 
+
                 <article>
+
                     <div class="card-heading">
-                        <span class="material-symbols-outlined">emoji_events</span>
+
+                        <span class="material-symbols-outlined">
+                            emoji_events
+                        </span>
+
                         <small>WIN RATE</small>
+
                     </div>
 
                     <strong id="winRate">—</strong>
-                    <p>查詢勝率（勝局 / 全部局數）</p>
+
+                    <p>歷史勝率（勝局 / 全部局數）</p>
+
                 </article>
 
+
                 <article>
+
                     <div class="card-heading">
-                        <span class="material-symbols-outlined">toll</span>
+
+                        <span class="material-symbols-outlined">
+                            toll
+                        </span>
+
                         <small>NET PROFIT</small>
+
                     </div>
 
                     <strong id="netProfit">—</strong>
-                    <p>查詢籌碼淨變動</p>
+
+                    <p>歷史籌碼淨變動</p>
+
                 </article>
 
             </section>
 
-            <!-- 5. 搜尋區域 -->
+
+            <!-- ======================================
+                 5. 個人查詢區域
+                 ====================================== -->
+
             <section class="search-panel">
 
                 <form id="searchForm">
 
                     <div class="search-input">
-                        <span class="material-symbols-outlined">badge</span>
+
+                        <span class="material-symbols-outlined">
+                            badge
+                        </span>
 
                         <input
                             type="text"
                             id="playerName"
-                            aria-label="玩家姓名"
-                            placeholder="請輸入玩家姓名搜尋..."
+                            aria-label="目前會員名稱"
+                            placeholder="尚未取得會員資料"
                             autocomplete="off"
+                            readonly
                         >
+
                     </div>
 
                     <button
                         class="primary"
                         id="searchButton"
                         type="submit"
+                        disabled
                     >
-                        <span class="material-symbols-outlined">search</span>
-                        搜尋
-                    </button>
 
-                    <button id="allButton" type="button">
-                        清除
+                        <span class="material-symbols-outlined">
+                            refresh
+                        </span>
+
+                        重新整理
+
                     </button>
 
                     <span class="filter">
-                        篩選狀態：
-                        <strong id="filterLabel">全部紀錄</strong>
+
+                        查詢範圍：
+
+                        <strong id="filterLabel">
+                            個人歷史紀錄
+                        </strong>
+
                     </span>
 
                 </form>
 
+
                 <div class="search-meta">
-                    <span id="recordCountLabel" aria-live="polite">
-                        正在載入紀錄…
+
+                    <span id="recordCountLabel"
+                          aria-live="polite">
+
+                        正在確認會員資料…
+
                     </span>
 
                     <span>
+
                         數據同步時間：
+
                         <time id="syncTime">—</time>
+
                     </span>
+
                 </div>
 
             </section>
 
-            <!-- 6. 歷史紀錄表格 -->
+
+            <!-- ======================================
+                 6. 歷史紀錄表格
+                 ====================================== -->
+
             <section class="table-panel">
 
                 <div class="table-scroll">
+
                     <table>
+
                         <thead>
+
                             <tr>
+
                                 <th>紀錄 ID</th>
+
                                 <th>玩家 UID</th>
+
                                 <th>玩家姓名</th>
+
                                 <th>下注金額</th>
+
                                 <th>玩家點數</th>
+
                                 <th>莊家點數</th>
+
                                 <th>遊戲結果</th>
+
                                 <th>籌碼變化</th>
+
                                 <th>遊戲時間</th>
+
                             </tr>
+
                         </thead>
 
                         <!-- JavaScript 動態產生資料 -->
-                        <tbody id="historyTableBody"></tbody>
+
+                        <tbody id="historyTableBody">
+                        </tbody>
+
                     </table>
+
                 </div>
 
-                <!-- 7. 例外狀態 -->
+
+                <!-- ==================================
+                     7. 例外狀態
+                     ================================== -->
+
                 <div
                     id="statePanel"
                     class="state-panel"
                     role="status"
                     hidden
                 >
+
                     <span
                         id="stateIcon"
                         class="material-symbols-outlined"
@@ -255,18 +442,32 @@
                         type="button"
                         hidden
                     ></button>
+
                 </div>
 
-                <!-- 8. 表格底部資訊 -->
+
+                <!-- ==================================
+                     8. 表格底部資訊
+                     ================================== -->
+
                 <footer class="table-footer">
-                    <span id="tableFooter">歷史對局紀錄</span>
-                    <span>Sovereign Privé</span>
+
+                    <span id="tableFooter">
+                        個人歷史對局紀錄
+                    </span>
+
+                    <span>
+                        Sovereign Privé
+                    </span>
+
                 </footer>
 
             </section>
 
         </main>
+
     </div>
 
 </body>
+
 </html>

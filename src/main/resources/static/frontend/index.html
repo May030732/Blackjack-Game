@@ -1,85 +1,395 @@
+
 <!DOCTYPE html>
 <html class="dark" lang="zh-Hant">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#00180a">
-  <title>BLACKJACK 21｜貴賓廳</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script src="css/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/components.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00180a">
+
+    <title>BLACKJACK 21｜貴賓廳</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind：先載入框架，再載入設定 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./css/tailwind.config.js"></script>
+
+    <!-- 共用樣式 -->
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/components.css">
+
+    <!-- 首頁專屬樣式 -->
+    <link rel="stylesheet" href="./css/index.css">
 </head>
-<body class="min-h-screen bg-surface text-on-surface antialiased">
-  <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10">
-    <div class="felt-backdrop absolute inset-0"></div>
-    <div class="felt-texture pointer-events-none absolute inset-0 opacity-[0.12]"></div>
-    <div class="felt-vignette pointer-events-none absolute inset-0"></div>
-    <div class="brass-frame pointer-events-none absolute inset-4 rounded-xl md:inset-10"></div>
 
-    <div class="relative z-10 flex min-h-[760px] w-full max-w-4xl flex-col items-center justify-between py-6 text-center">
-      <div class="flex items-center gap-3 rounded-full bg-surface-container-low/80 px-5 py-2 shadow-lg backdrop-blur">
-        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-primary"></span>
-        <span class="font-label-sm uppercase tracking-[0.22em] text-secondary">VIP SALON PRIVÉ · EXCLUSIVE EDITION</span>
-        <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-primary"></span>
-      </div>
+<body class="home-page">
 
-      <section class="flex flex-col items-center">
-        <div class="relative mb-8 flex h-56 w-72 items-center justify-center md:h-64 md:w-80" aria-label="黑桃 A 與紅心 K 撲克牌">
-          <div class="playing-card absolute flex h-52 w-36 -translate-x-8 -rotate-12 flex-col justify-between rounded-lg p-3 md:h-60 md:w-40">
-            <span class="font-headline-sm">A<br>♠</span><span class="self-center text-6xl">♠</span><span class="rotate-180 self-end font-headline-sm">A<br>♠</span>
-          </div>
-          <div class="playing-card is-red absolute z-10 flex h-52 w-36 translate-x-8 rotate-12 flex-col justify-between rounded-lg p-3 md:h-60 md:w-40">
-            <span class="font-headline-sm">K<br>♥</span><span class="self-center text-6xl">♥</span><span class="rotate-180 self-end font-headline-sm">K<br>♥</span>
-          </div>
+    <main class="home-stage">
+
+        <!-- 背景 -->
+        <div class="felt-backdrop home-background"
+             aria-hidden="true"></div>
+
+        <div class="felt-texture home-texture"
+             aria-hidden="true"></div>
+
+        <div class="felt-vignette home-vignette"
+             aria-hidden="true"></div>
+
+        <!-- 金色裝飾邊框 -->
+        <div class="home-frame" aria-hidden="true">
+
+            <div class="home-frame-inner">
+
+                <span class="material-symbols-outlined frame-corner top-left">
+                    emergency
+                </span>
+
+                <span class="material-symbols-outlined frame-corner top-right">
+                    emergency
+                </span>
+
+                <span class="material-symbols-outlined frame-corner bottom-left">
+                    emergency
+                </span>
+
+                <span class="material-symbols-outlined frame-corner bottom-right">
+                    emergency
+                </span>
+
+                <span class="frame-watermark watermark-left">
+                    Monte Carlo Salon Privé
+                </span>
+
+                <span class="frame-watermark watermark-right">
+                    European Rules Table No. 01
+                </span>
+
+            </div>
+
         </div>
-        <div class="flex items-baseline gap-3">
-          <h1 class="font-headline-xl text-5xl font-bold tracking-[0.14em] text-primary drop-shadow-lg sm:text-6xl md:text-7xl">BLACKJACK</h1>
-          <span class="font-headline-xl text-6xl font-bold text-primary-fixed sm:text-7xl md:text-8xl">21</span>
+
+        <!-- 首頁主要內容 -->
+        <div class="home-content">
+
+            <!-- VIP 標誌 -->
+            <div class="vip-badge">
+
+                <span class="vip-light"></span>
+
+                <span class="vip-label">
+                    VIP SALON PRIVÉ · EXCLUSIVE EDITION
+                </span>
+
+                <span class="vip-light"></span>
+
+            </div>
+
+            <!-- 主視覺 -->
+            <section class="home-hero">
+
+                <!-- 撲克牌 -->
+                <div class="hero-cards"
+                     role="img"
+                     aria-label="黑桃 A 與紅心 K 撲克牌">
+
+                    <!-- 黑桃 A -->
+                    <div class="playing-card hero-card ace-card"
+                         aria-hidden="true">
+
+                        <div class="card-index">
+                            <span>A</span>
+                            <small>♠</small>
+                        </div>
+
+                        <div class="ace-emblem">
+
+                            <div class="ace-symbol">
+                                <span>♠</span>
+
+                                <span class="material-symbols-outlined ace-verified">
+                                    verified
+                                </span>
+                            </div>
+
+                            <span class="royal-label">
+                                ROYAL SALON
+                            </span>
+
+                        </div>
+
+                        <div class="card-index card-index-bottom">
+                            <span>A</span>
+                            <small>♠</small>
+                        </div>
+
+                    </div>
+
+                    <!-- 紅心 K -->
+                    <div class="playing-card is-red hero-card king-card"
+                         aria-hidden="true">
+
+                        <div class="card-index">
+                            <span>K</span>
+                            <small>♥</small>
+                        </div>
+
+                        <div class="king-medallion">
+
+                            <div class="king-rail">
+                                <span>K</span>
+                                <small>H-04</small>
+                                <span>♥</span>
+                            </div>
+
+                            <div class="king-crest">
+
+                                <svg viewBox="0 0 64 64"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+
+                                    <path
+                                        d="M32 4L37 14L48 10L44 22L54 26L45 34L51 44L40 43L36 54L32 46L28 54L24 43L13 44L19 34L10 26L20 22L16 10L27 14Z"
+                                        opacity="0.15">
+                                    </path>
+
+                                    <circle cx="32"
+                                            cy="28"
+                                            r="9"
+                                            opacity="0.85">
+                                    </circle>
+
+                                    <path
+                                        d="M26 40C26 36 38 36 38 40V48H26V40Z">
+                                    </path>
+
+                                    <path
+                                        d="M22 18L32 10L42 18L38 21L32 16L26 21Z"
+                                        fill="#A67C2E">
+                                    </path>
+
+                                </svg>
+
+                                <span class="king-label">
+                                    KING
+                                </span>
+
+                            </div>
+
+                            <div class="king-rail king-rail-bottom">
+                                <span>K</span>
+                                <small>H-04</small>
+                                <span>♥</span>
+                            </div>
+
+                        </div>
+
+                        <div class="card-index card-index-bottom">
+                            <span>K</span>
+                            <small>♥</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 標題 -->
+                <div class="hero-brand">
+
+                    <h1 class="hero-title">
+
+                        <span class="title-blackjack">
+                            BLACKJACK
+                        </span>
+
+                        <span class="title-number">
+                            21
+                        </span>
+
+                    </h1>
+
+                    <div class="title-ornament" aria-hidden="true">
+
+                        <span class="ornament-line"></span>
+
+                        <span>✦ ♠ ♥ ♦ ♣ ✦</span>
+
+                        <span class="ornament-line ornament-right"></span>
+
+                    </div>
+
+                    <p class="hero-subtitle">
+                        經典二十一點撲克牌遊戲
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- 操作選單 -->
+            <nav class="home-actions" aria-label="遊戲入口">
+
+                <!-- 會員登入 -->
+                <a href="./login.html"
+                   class="home-action action-login"
+                   data-home-action="login">
+
+                    <span class="action-main">
+
+                        <span class="material-symbols-outlined">
+                            lock_open
+                        </span>
+
+                        <span>會員登入</span>
+
+                    </span>
+
+                    <span class="action-english">
+                        MEMBER LOGIN
+                    </span>
+
+                </a>
+
+                <!-- 訪客遊玩 -->
+                <a href="./game.html"data-guest-entry
+                   class="home-action action-secondary"
+                   data-home-action="guest">
+
+                    <span class="action-main">
+
+                        <span class="material-symbols-outlined">
+                            person_outline
+                        </span>
+
+                        <span>訪客遊玩</span>
+
+                    </span>
+
+                    <span class="action-english">
+                        PLAY AS GUEST
+                    </span>
+
+                </a>
+
+                <!-- 訪客提示 -->
+                <div class="guest-notice">
+
+                    <span class="material-symbols-outlined">
+                        info
+                    </span>
+
+                    <span>
+                        訪客模式不會保存歷史對局紀錄
+                    </span>
+
+                </div>
+
+                <!-- 歷史紀錄：保留正式版功能 -->
+                <a href="./history.html"
+                   class="home-action action-secondary"
+                   data-home-action="history">
+
+                    <span class="action-main">
+
+                        <span class="material-symbols-outlined">
+                            history
+                        </span>
+
+                        <span>歷史紀錄</span>
+
+                    </span>
+
+                    <span class="action-english">
+                        GAME HISTORY
+                    </span>
+
+                </a>
+
+                <!-- 裝飾分隔線 -->
+                <div class="action-divider"
+                     aria-hidden="true"></div>
+
+                <!-- 建立會員帳號 -->
+                <a href="./register.html"
+                   class="action-register"
+                   data-home-action="register">
+
+                    <span class="register-main">
+
+                        <span class="material-symbols-outlined">
+                            how_to_reg
+                        </span>
+
+                        <span>建立會員帳號</span>
+
+                    </span>
+
+                    <span class="register-english">
+                        CREATE AN ACCOUNT
+                    </span>
+
+                </a>
+
+            </nav>
+
+            <!-- 底部專案資訊 -->
+            <footer class="home-footer">
+
+                <div class="footer-project">
+
+                    <span class="footer-brand">
+                        BLACKJACK 21
+                    </span>
+
+                    <span>·</span>
+
+                    <span>
+                        Java Object-Oriented Programming Project
+                    </span>
+
+                </div>
+
+                <p class="footer-disclaimer">
+                    純學術模擬娛樂系統 ·
+                    本遊戲全數採用虛擬籌碼計算 ·
+                    恪守負責任休閒遊戲準則
+                </p>
+
+            </footer>
+
         </div>
-        <div class="mt-4 flex items-center gap-3 text-primary/80">
-          <span class="h-px w-12 bg-primary/60"></span><span>✦ ♠ ♥ ♦ ♣ ✦</span><span class="h-px w-12 bg-primary/60"></span>
-        </div>
-        <p class="mt-4 font-headline-md tracking-[0.18em] text-on-surface">經典二十一點撲克牌遊戲</p>
-      </section>
 
-      <nav class="flex w-full max-w-sm flex-col gap-3" aria-label="入口">
-        <a class="gold-button flex min-h-16 flex-col items-center justify-center rounded-lg px-6 py-2 font-headline-sm shadow-xl transition hover:brightness-110" href="login.html">
-          <span class="flex items-center gap-2"><span class="material-symbols-outlined">lock_open</span>會員登入</span>
-          <span class="font-label-sm tracking-[0.2em]">MEMBER LOGIN</span>
-        </a>
+    </main>
 
-        <form method="post" action="/api/game/guest">
-          <button class="surface-button flex min-h-16 w-full flex-col items-center justify-center rounded-lg px-6 py-2 font-headline-sm transition" type="submit">
-            <span class="flex items-center gap-2"><span class="material-symbols-outlined" aria-hidden="true">person_outline</span>訪客遊玩</span>
-            <span class="font-label-sm tracking-[0.2em] text-secondary">PLAY AS GUEST</span>
-          </button>
-        </form>
+    <!-- 共用 Toast -->
+    <div class="toast home-toast"
+         role="status"
+         aria-live="polite"
+         data-toast>
 
-        <a class="surface-button flex min-h-16 flex-col items-center justify-center rounded-lg px-6 py-2 font-headline-sm transition" href="./history.html">
-          <span class="flex items-center gap-2">
-            <span class="material-symbols-outlined" aria-hidden="true">history</span>
-            歷史紀錄
-          </span>
-          <span class="font-label-sm tracking-[0.2em] text-secondary">GAME HISTORY</span>
-        </a>
+        <span class="material-symbols-outlined"
+              data-toast-icon>
+            casino
+        </span>
 
-        <p class="font-body-sm text-secondary/70">訪客對局紀錄是否保存，依遊戲服務設定為準。</p>
-        <a class="mt-2 font-headline-sm text-primary-fixed-dim underline-offset-4 hover:underline" href="register.html">建立會員帳號 · CREATE AN ACCOUNT</a>
-      </nav>
+        <span data-toast-message>
+            準備進入二十一點貴賓廳...
+        </span>
 
-      <footer class="font-body-sm text-secondary/50">
-        BLACKJACK 21 · 純學術模擬娛樂系統 · 本遊戲採用虛擬籌碼
-      </footer>
     </div>
-  </main>
-  <div class="toast fixed bottom-8 left-1/2 z-50 flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl" role="status" aria-live="polite" data-toast>
-    <span class="material-symbols-outlined text-primary" data-toast-icon>info</span><span data-toast-message>歡迎進入二十一點貴賓廳</span>
-  </div>
-  <script type="module" src="js/pages/index.js"></script>
+
+    <!-- 首頁 JavaScript -->
+    <script type="module" src="./js/pages/index.js"></script>
+
 </body>
+
 </html>

@@ -1,187 +1,1332 @@
 <!DOCTYPE html>
 <html class="dark" lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#00180a">
-  <title>遊戲牌桌｜BLACKJACK 21</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script src="css/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/game.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00180a">
+
+    <title>遊戲牌桌｜BLACKJACK 21</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./css/tailwind.config.js"></script>
+
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/game.css">
 </head>
-<body class="min-h-screen bg-surface-container-lowest p-2 text-on-surface sm:p-4">
-  <main class="game-table brass-frame relative mx-auto flex min-h-[calc(100vh-1rem)] w-full max-w-[1720px] flex-col justify-between overflow-hidden rounded-[28px] p-4 sm:min-h-[calc(100vh-2rem)] sm:p-7 md:rounded-[40px] md:p-10">
-    <div class="felt-texture pointer-events-none absolute inset-0 opacity-[0.12]"></div>
-    <div class="felt-vignette pointer-events-none absolute inset-0"></div>
 
-    <header class="relative z-10 flex flex-wrap items-center justify-between gap-4">
-      <a class="flex items-center gap-2 font-headline-sm text-primary" href="index.html">
-        <span class="material-symbols-outlined">playing_cards</span>
-        BLACKJACK 21
-      </a>
-      <div class="flex flex-wrap gap-2">
-        <button class="surface-button rounded-xl px-3 py-2 font-label-md" type="button" data-modal-open="settings-modal">
-          <span class="material-symbols-outlined mr-1 align-middle text-primary">settings</span>設定
-        </button>
-        <button class="surface-button rounded-xl px-3 py-2 font-label-md" type="button" data-modal-open="account-modal">
-          <span class="material-symbols-outlined mr-1 align-middle text-primary">account_circle</span>帳戶資料
-        </button>
-        <button class="surface-button rounded-xl px-3 py-2 font-label-md" type="button" data-modal-open="exit-modal">
-          <span class="material-symbols-outlined mr-1 align-middle">logout</span>離開遊戲
-        </button>
-      </div>
-    </header>
+<body class="min-h-screen bg-surface-container-lowest p-2 text-on-surface sm:p-4"
+      data-card-theme="red">
 
-    <section class="game-status-card relative z-10 mx-auto my-6 w-full max-w-2xl rounded-2xl border border-primary/20 p-5 text-center sm:p-7" aria-live="polite">
-      <p class="font-label-sm tracking-[0.2em] text-secondary">目前牌局狀態</p>
-      <h1 class="mt-2 font-headline-md text-primary" data-current-phase>等待牌局資料</h1>
-      <p class="mt-2 text-body-md text-on-surface-variant">牌面、點數、可用操作及結果將由遊戲服務提供。</p>
-      <div class="mt-4 flex justify-center">
-        <div class="card-back flex h-20 w-14 items-center justify-center rounded-lg border border-primary/40 shadow-xl" aria-hidden="true">
-          <span class="font-headline-sm text-primary">21</span>
+    <main class="game-table brass-frame"
+          data-game-table>
+
+        <div class="felt-texture table-texture"
+             aria-hidden="true"></div>
+
+        <div class="felt-vignette table-vignette"
+             aria-hidden="true"></div>
+
+        <!-- ================= HEADER ================= -->
+
+        <header class="table-header">
+
+            <button class="table-brand"
+                    type="button"
+                    data-modal-open="exit-modal">
+
+                <span class="material-symbols-outlined">
+                    playing_cards
+                </span>
+
+                BLACKJACK 21
+
+            </button>
+
+            <nav class="table-navigation"
+                 aria-label="遊戲選單">
+
+                <button class="surface-button utility-button"
+                        type="button"
+                        data-modal-open="settings-modal">
+
+                    <span class="material-symbols-outlined">
+                        settings
+                    </span>
+
+                    設定
+
+                </button>
+
+                <button class="surface-button utility-button"
+                        type="button"
+                        data-modal-open="account-modal">
+
+                    <span class="material-symbols-outlined">
+                        account_circle
+                    </span>
+
+                    帳戶資料
+
+                </button>
+
+            </nav>
+
+        </header>
+
+        <!-- ================= GAME TABLE ================= -->
+
+        <div class="table-layout">
+
+            <!-- 左側牌組 -->
+
+            <aside class="deck-panel"
+                   aria-label="牌組">
+
+                <div class="deck-stack"
+                     aria-hidden="true">
+
+                    <div class="deck-card">
+
+                        <span class="deck-seal">21</span>
+
+                    </div>
+
+                </div>
+
+                <span class="deck-caption">
+
+                    <span class="deck-indicator"></span>
+
+                    BLACKJACK 21
+
+                </span>
+
+            </aside>
+
+            <!-- ================= CENTRAL AREA ================= -->
+
+            <section class="table-center"
+                     aria-label="目前牌局">
+
+                <!-- 莊家 -->
+
+                <section class="hand-zone dealer-zone">
+
+                    <h1 class="hand-title">莊家</h1>
+
+                    <div class="dealer-score-pill"
+                         data-dealer-score-pill
+                         hidden>
+
+                        <span>點數總和：</span>
+
+                        <strong data-dealer-score>—</strong>
+
+                        <span class="bust-badge"
+                              data-dealer-bust
+                              hidden>
+
+                            BUST
+
+                        </span>
+
+                    </div>
+
+                    <div class="hand-cards"
+                         data-dealer-cards
+                         aria-live="polite">
+
+                        <span class="hand-placeholder">
+                            等待牌局資料
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= GAME CONTROLS ================= -->
+
+                <section class="control-zone game-status-card"
+                         aria-label="遊戲操作">
+
+                    <p class="phase-label"
+                       data-current-phase
+                       aria-live="polite">
+
+                        等待牌局資料
+
+                    </p>
+
+                    <div class="game-stages">
+
+                        <span data-game-stage="ready" hidden>
+                            等待牌局資料
+                        </span>
+
+                        <span data-game-stage="betting" hidden>
+                            等待下注
+                        </span>
+
+                        <span data-game-stage="dealing" hidden>
+                            正在發牌
+                        </span>
+
+                        <span data-game-stage="player-turn" hidden>
+                            輪到玩家操作
+                        </span>
+
+                        <span data-game-stage="dealer-turn" hidden>
+                            莊家回合
+                        </span>
+
+                        <span data-game-stage="settled" hidden>
+                            本局已結算
+                        </span>
+
+                        <span data-game-stage="game-over" hidden>
+                            本次遊戲結束
+                        </span>
+
+                    </div>
+
+                    <!-- 基本等待提示，不加入額外動畫 -->
+
+                    <div class="transition-status"
+                         data-transition-status
+                         role="status"
+                         hidden>
+
+                        <span class="transition-spinner"
+                              aria-hidden="true"></span>
+
+                        <span data-transition-message></span>
+
+                    </div>
+
+                    <!-- ================= RAISE ================= -->
+
+                    <div class="betting-panel"
+                         data-betting-panel
+                         hidden>
+
+                        <h2 class="betting-title">
+                            請選擇下注金額
+                        </h2>
+
+                        <p class="betting-subtitle">
+                            PLACE YOUR BET
+                        </p>
+
+                        <div class="selected-bet">
+
+                            <label for="bet-amount">
+                                本次預計下注
+                            </label>
+
+                            <input id="bet-amount"
+                                   class="bet-input"
+                                   type="number"
+                                   min="0"
+                                   step="1"
+                                   value="100"
+                                   disabled>
+
+                        </div>
+
+                        <div class="chip-options">
+
+                            <button type="button"
+                                    class="bet-chip chip-value-10"
+                                    data-chip-value="10"
+                                    disabled>
+                                10
+                            </button>
+
+                            <button type="button"
+                                    class="bet-chip chip-value-50"
+                                    data-chip-value="50"
+                                    disabled>
+                                50
+                            </button>
+
+                            <button type="button"
+                                    class="bet-chip chip-value-100"
+                                    data-chip-value="100"
+                                    disabled>
+                                100
+                            </button>
+
+                            <button type="button"
+                                    class="bet-chip chip-value-500"
+                                    data-chip-value="500"
+                                    disabled>
+                                500
+                            </button>
+
+                            <button type="button"
+                                    class="bet-chip chip-value-1000"
+                                    data-chip-value="1000"
+                                    disabled>
+                                1K
+                            </button>
+
+                        </div>
+
+                        <div class="bet-tools">
+
+                            <button class="surface-button"
+                                    type="button"
+                                    data-clear-bet
+                                    disabled>
+
+                                <span class="material-symbols-outlined">
+                                    restart_alt
+                                </span>
+
+                                清除
+
+                            </button>
+
+                            <button class="surface-button"
+                                    type="button"
+                                    data-all-in
+                                    disabled>
+
+                                <span class="material-symbols-outlined">
+                                    paid
+                                </span>
+
+                                全部下注
+
+                            </button>
+
+                        </div>
+
+                        <button class="gold-button confirm-bet"
+                                type="button"
+                                data-game-action="bet"
+                                disabled>
+
+                            <span>確認下注</span>
+
+                            <small>
+                                DEAL · 本局下注：
+                                <span data-selected-bet>100</span>
+                            </small>
+
+                        </button>
+
+                    </div>
+
+                    <!-- ================= PLAYER ACTIONS ================= -->
+
+                    <div class="action-buttons"
+                         data-player-actions>
+
+                        <button class="game-action hit-button"
+                                type="button"
+                                data-game-action="hit"
+                                disabled>
+
+                            要牌
+
+                            <small>HIT</small>
+
+                        </button>
+
+                        <button class="game-action stand-button"
+                                type="button"
+                                data-game-action="stand"
+                                disabled>
+
+                            停牌
+
+                            <small>STAND</small>
+
+                        </button>
+
+                        <button class="game-action double-button"
+                                type="button"
+                                data-game-action="double"
+                                disabled>
+
+                            加注
+
+                            <small>DOUBLE</small>
+
+                        </button>
+
+                    </div>
+
+                    <div class="status-message"
+                         role="status"
+                         data-page-status>
+
+                        <span class="material-symbols-outlined">
+                            info
+                        </span>
+
+                        <span data-status-message>
+                            正在取得牌局狀態…
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= SHARED SETTLEMENT ================= -->
+
+                <section class="settlement-panel"
+                         data-settlement-panel
+                         aria-live="polite"
+                         hidden>
+
+                    <div class="settlement-glow"
+                         aria-hidden="true"></div>
+
+                    <div class="settlement-content">
+
+                        <div class="settlement-icon"
+                             aria-hidden="true">
+
+                            <span class="material-symbols-outlined"
+                                  data-settlement-icon>
+
+                                emoji_events
+
+                            </span>
+
+                        </div>
+
+                        <div class="settlement-heading">
+
+                            <h2 data-settlement-title>
+                                本局已結算
+                            </h2>
+
+                            <p class="settlement-subtitle"
+                               data-settlement-subtitle></p>
+
+                        </div>
+
+                        <div class="settlement-scores">
+
+                            <span class="settlement-score settlement-dealer">
+
+                                莊家
+
+                                <strong data-settlement-dealer-score>
+                                    —
+                                </strong>
+
+                                點
+
+                                <span data-settlement-dealer-bust
+                                      hidden>
+                                    爆牌
+                                </span>
+
+                            </span>
+
+                            <span class="settlement-divider">
+                                •
+                            </span>
+
+                            <span class="settlement-score settlement-player">
+
+                                玩家
+
+                                <strong data-settlement-player-score>
+                                    —
+                                </strong>
+
+                                點
+
+                                <span data-settlement-player-bust
+                                      hidden>
+                                    爆牌
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                        <p class="settlement-detail"
+                           data-settlement-detail
+                           hidden></p>
+
+                        <div class="settlement-profit"
+                             data-settlement-profit>
+
+                            <strong class="settlement-profit-value"
+                                    data-settlement-chip-change>
+                                —
+                            </strong>
+
+                            <span class="settlement-profit-label">
+                                本局籌碼淨變化
+                            </span>
+
+                        </div>
+
+                        <div class="settlement-actions">
+
+                            <button class="surface-button settlement-button"
+                                    type="button"
+                                    data-modal-open="exit-modal">
+
+                                <span class="material-symbols-outlined">
+                                    logout
+                                </span>
+
+                                離開遊戲
+
+                            </button>
+
+                            <button class="gold-button settlement-button"
+                                    type="button"
+                                    data-settlement-next
+                                    disabled>
+
+                                開始下一局
+
+                                <span class="material-symbols-outlined">
+                                    arrow_forward
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ================= PLAYER AREA ================= -->
+
+                <section class="hand-zone player-zone">
+
+                    <div class="player-cards-stage">
+
+                        <span class="winner-badge"
+                              data-player-winner
+                              hidden>
+
+                            <span class="material-symbols-outlined">
+                                star
+                            </span>
+
+                            <span data-winner-label>
+                                WINNER
+                            </span>
+
+                        </span>
+
+                        <div class="hand-cards"
+                             data-player-cards
+                             aria-live="polite">
+
+                            <span class="hand-placeholder">
+                                等待牌局資料
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="score-pill"
+                         data-player-score-pill>
+
+                        <span>點數總和：</span>
+
+                        <strong data-player-score>—</strong>
+
+                        <span class="player-victory-label"
+                              data-player-victory
+                              hidden>
+
+                            <span class="player-victory-dot"></span>
+
+                            <span data-victory-label>勝利</span>
+
+                        </span>
+
+                        <span class="bust-badge"
+                              data-player-bust
+                              hidden>
+                            BUST
+                        </span>
+
+                    </div>
+
+                    <h2 class="hand-title player-title">
+                        閒家
+                    </h2>
+
+                </section>
+
+            </section>
+
+            <!-- ================= CHIPS PANEL ================= -->
+
+            <aside class="bankroll-panel"
+                   aria-label="下注與籌碼">
+
+                <div class="bankroll-row">
+
+                    <span class="bankroll-label">
+
+                        <span class="chip-icon chip-red"></span>
+
+                        本局下注
+
+                    </span>
+
+                    <strong data-current-bet>—</strong>
+
+                </div>
+
+                <div class="bankroll-divider"></div>
+
+                <div class="bankroll-row">
+
+                    <span class="bankroll-label">
+
+                        <span class="chip-icon chip-gold"></span>
+
+                        現有籌碼
+
+                    </span>
+
+                    <strong data-current-chips>—</strong>
+
+                </div>
+
+                <button class="surface-button refresh-button"
+                        type="button"
+                        data-next-round>
+
+                    重新取得狀態
+
+                </button>
+
+            </aside>
+
         </div>
-      </div>
-    </section>
 
-    <div class="status-message relative z-10 mx-auto mb-5 w-full max-w-xl rounded-lg border border-primary/30 bg-surface-container-lowest/80 px-4 py-3 text-center text-body-md text-on-surface-variant" role="status" aria-live="polite" data-page-status>
-      <span class="material-symbols-outlined mr-2 align-middle text-primary">info</span>
-      <span data-status-message>正在取得牌局狀態…</span>
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="table-footer">
+
+            <button class="surface-button utility-button"
+                    type="button"
+                    data-modal-open="exit-modal">
+
+                <span class="material-symbols-outlined">
+                    arrow_back
+                </span>
+
+                離開遊戲
+
+            </button>
+
+            <span class="academic-label">
+                JAVA OOP PROJECT · SIMULATION ONLY
+            </span>
+
+        </footer>
+
+        <div class="table-watermark"
+             aria-hidden="true">
+
+            <span>BLACKJACK</span>
+
+            <small>
+                PAYS 3 TO 2 · DEALER STANDS ON 17
+            </small>
+
+        </div>
+
+    </main>
+
+    <!-- ================= CONNECTION ERROR ================= -->
+
+    <div class="connection-overlay"
+         id="connection-error"
+         role="alertdialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="connection-error-title"
+         hidden>
+
+        <section class="connection-dialog">
+
+            <div class="connection-icon">
+
+                <span class="material-symbols-outlined">
+                    wifi_off
+                </span>
+
+            </div>
+
+            <p class="connection-eyebrow">
+                CONNECTION / SYNC ERROR
+            </p>
+
+            <h2 id="connection-error-title">
+                牌局同步失敗
+            </h2>
+
+            <p class="connection-description">
+                目前無法取得最新牌局狀態，請重新嘗試。
+            </p>
+
+            <p class="connection-error-message"
+               data-connection-error-message
+               hidden></p>
+
+            <div class="connection-loading"
+                 data-connection-loading
+                 hidden>
+
+                <span class="connection-spinner"></span>
+
+                正在重新取得牌局狀態…
+
+            </div>
+
+            <button class="gold-button connection-retry-button"
+                    type="button"
+                    data-reconnect>
+
+                <span class="material-symbols-outlined"
+                      data-reconnect-icon>
+
+                    sync
+
+                </span>
+
+                <span data-reconnect-label>
+                    重新連線
+                </span>
+
+            </button>
+
+            <p class="connection-note">
+                重試只會讀取伺服器目前的牌局狀態，
+                不會再次送出下注或遊戲操作。
+            </p>
+
+            <a class="connection-home"
+               href="./index.html">
+                返回首頁
+            </a>
+
+        </section>
+
     </div>
 
-    <section class="relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center gap-6 py-4">
-      <div class="text-center">
-        <p class="font-label-md tracking-widest text-primary">莊家</p>
-        <div class="mt-3 flex min-h-36 items-center justify-center gap-3" data-dealer-cards>
-          <div class="playing-card flex h-36 w-24 items-center justify-center rounded-xl border border-dashed border-outline/40 bg-surface-container-high/50 text-outline" aria-label="等待伺服器提供莊家手牌">
-            <span class="material-symbols-outlined text-3xl">style</span>
-          </div>
-          <div class="card-back flex h-36 w-24 items-center justify-center rounded-xl border border-primary/30 text-primary/60" aria-hidden="true">
-            <span class="material-symbols-outlined text-3xl">lock</span>
-          </div>
-        </div>
-      </div>
+    <!-- ================= OUT OF CHIPS ================= -->
 
-      <div class="game-status-card w-full rounded-xl p-4 text-center">
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="ready">等待牌局資料</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="betting" hidden>等待下注</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="dealing" hidden>正在發牌</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="player-turn" hidden>輪到玩家操作</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="dealer-turn" hidden>莊家回合</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="settled" hidden>本局已結算</span>
-        <span class="font-label-sm tracking-widest text-primary" data-game-stage="game-over" hidden>本次遊戲結束</span>
+    <div class="game-over-overlay"
+         id="game-over-modal"
+         role="alertdialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="game-over-title"
+         hidden>
 
-        <div class="mt-4 rounded-lg border border-primary/30 p-4" data-settlement-panel aria-live="polite" hidden>
-          <h2 class="font-headline-sm text-primary" data-settlement-title></h2>
-          <p class="mt-2" data-settlement-scores></p>
-          <p class="mt-1" data-settlement-chip-change></p>
+        <section class="vip-dialog game-over-dialog">
+
+            <div class="dialog-icon">
+
+                <span class="material-symbols-outlined">
+                    toll
+                </span>
+
+            </div>
+
+            <p class="dialog-eyebrow">
+                GAME OVER
+            </p>
+
+            <h2 id="game-over-title"
+                data-game-over-title>
+
+                籌碼已用盡
+
+            </h2>
+
+            <p class="dialog-description"
+               data-game-over-description>
+
+                本次遊戲已結束。
+
+            </p>
+
+            <div class="final-balance">
+
+                <strong data-final-chips>—</strong>
+
+                <span>剩餘籌碼</span>
+
+            </div>
+
+            <a class="gold-button dialog-primary"
+               href="./index.html">
+
+                <span class="material-symbols-outlined">
+                    home
+                </span>
+
+                返回首頁
+
+            </a>
+
+            <p class="dialog-footnote">
+                OOP PROJECT SIMULATION
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+
+    <div class="modal-backdrop vip-modal"
+         id="settings-modal"
+         data-modal
+         hidden
+         aria-hidden="true">
+
+        <section class="vip-dialog settings-dialog"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="settings-title">
+
+            <button class="dialog-close"
+                    type="button"
+                    data-modal-close
+                    aria-label="關閉設定">
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+            <h2 id="settings-title">
+                <span class="material-symbols-outlined">
+                    settings
+                </span>
+                遊戲設定
+            </h2>
+
+            <div class="settings-section">
+
+                <h3>牌背款式主題</h3>
+
+                <p>即時切換牌組及莊家蓋牌的樣式。</p>
+
+                <div class="theme-options">
+
+                    <button class="theme-option"
+                            type="button"
+                            data-theme-choice="red"
+                            aria-pressed="true">
+
+                        <span class="theme-preview preview-red">
+                            21
+                        </span>
+
+                        經典紅
+
+                    </button>
+
+                    <button class="theme-option"
+                            type="button"
+                            data-theme-choice="blue"
+                            aria-pressed="false">
+
+                        <span class="theme-preview preview-blue">
+                            21
+                        </span>
+
+                        皇家藍
+
+                    </button>
+
+                    <button class="theme-option"
+                            type="button"
+                            data-theme-choice="black"
+                            aria-pressed="false">
+
+                        <span class="theme-preview preview-black">
+                            21
+                        </span>
+
+                        黑金
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="settings-section">
+
+                <details class="rules-details">
+
+                    <summary>
+                        21 點規則說明
+                    </summary>
+
+                    <ul>
+
+                        <li>目標是使手牌點數接近 21 點。</li>
+
+                        <li>要牌會向伺服器請求額外手牌。</li>
+
+                        <li>停牌後由伺服器處理莊家回合。</li>
+
+                        <li>超過 21 點為爆牌。</li>
+
+                        <li>初始兩張牌達到 21 點稱為 Blackjack。</li>
+
+                        <li>實際勝負、賠率及籌碼結算依後端規則。</li>
+
+                    </ul>
+
+                </details>
+
+            </div>
+
+            <p class="dialog-footnote">
+                音樂、音效及洗牌設定目前未開放。
+            </p>
+
+            <button class="gold-button dialog-primary"
+                    type="button"
+                    data-modal-close>
+
+                完成
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- ================= ACCOUNT - C 類暫時保留 ================= -->
+
+
+<!-- ================= ACCOUNT INFORMATION ================= -->
+
+<div class="modal-backdrop vip-modal"
+     id="account-modal"
+     data-modal
+     hidden
+     aria-hidden="true">
+
+    <section class="vip-dialog account-dialog"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="account-title">
+
+        <header class="account-header">
+
+            <h2 id="account-title">帳戶資料</h2>
+
+            <button class="dialog-close"
+                    type="button"
+                    aria-label="關閉帳戶資料"
+                    data-modal-close>
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+        </header>
+
+        <div class="account-content">
+
+            <!-- 基本帳戶資料 -->
+
+            <div class="account-profile">
+
+                <div class="account-avatar">
+
+                    <span data-account-avatar>?</span>
+
+                </div>
+
+                <div class="account-identity">
+
+                    <div class="account-name-row">
+
+                        <strong data-account-name>
+                            身分未確認
+                        </strong>
+
+                        <span class="account-badge"
+                              data-account-badge>
+                            UNKNOWN
+                        </span>
+
+                    </div>
+
+                    <p data-account-description>
+                        尚未取得會員顯示資料
+                    </p>
+
+                    <p data-account-uid hidden></p>
+
+                </div>
+
+            </div>
+
+            <!-- 帳戶統計 -->
+
+            <div class="account-statistics">
+
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        casino
+                    </span>
+
+                    <strong data-account-chips>—</strong>
+
+                    <small>目前籌碼</small>
+
+                </div>
+
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        monitoring
+                    </span>
+
+                    <strong data-account-win-rate>—</strong>
+
+                    <small>歷史勝率</small>
+
+                </div>
+
+                <div class="account-stat">
+
+                    <span class="material-symbols-outlined">
+                        style
+                    </span>
+
+                    <strong data-account-rounds>—</strong>
+
+                    <small>總對局數</small>
+
+                </div>
+
+            </div>
+
+            <!-- 歷史戰績 -->
+
+            <div class="account-option">
+
+                <div class="account-option-icon">
+
+                    <span class="material-symbols-outlined">
+                        history
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>歷史戰績查詢</strong>
+
+                    <small data-account-history-description>
+                        個人歷史紀錄尚未開放
+                    </small>
+
+                </div>
+
+                <button class="account-small-button"
+                        type="button"
+                        disabled>
+
+                    無法查詢
+
+                </button>
+
+            </div>
+
+            <!-- 訪客登入入口 -->
+
+            <div class="account-option"
+                 data-guest-option
+                 hidden>
+
+                <div class="account-option-icon">
+
+                    <span class="material-symbols-outlined">
+                        login
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>登入會員</strong>
+
+                    <small>使用會員帳戶進入遊戲</small>
+
+                </div>
+
+                <a class="gold-button account-small-button"
+                   href="login.html">
+
+                    登入
+
+                </a>
+
+            </div>
+
+            <!-- 會員登出入口 -->
+
+            <div class="account-option"
+                 data-member-option
+                 hidden>
+
+                <div class="account-option-icon logout-icon">
+
+                    <span class="material-symbols-outlined">
+                        logout
+                    </span>
+
+                </div>
+
+                <div class="account-option-text">
+
+                    <strong>登出帳戶</strong>
+
+                    <small>等待後端登出服務</small>
+
+                </div>
+
+                <button class="account-small-button logout-button"
+                        type="button"
+                        disabled>
+
+                    登出
+
+                </button>
+
+            </div>
+
+            <p class="account-notice"
+               data-account-notice>
+
+                目前無法確認伺服器登入狀態。
+
+            </p>
+
         </div>
 
-        <!-- 下注金額由 game.js 讀取，再送給遊戲 API。 -->
-        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-          <label for="bet-amount" class="font-label-md text-primary">下注金額</label>
-          <input
-            id="bet-amount"
-            type="number"
-            min="1"
-            step="1"
-            value="100"
-            class="w-24 rounded-md bg-white px-2 py-1 text-black"
-          >
-          <button
-            class="gold-button rounded-lg px-4 py-2 font-label-md"
-            type="button"
-            data-game-action="bet"
-            disabled
-          >下注</button>
-        </div>
+        <footer class="account-footer">
 
-        <div class="mt-4 grid grid-cols-2 gap-2 sm:gap-4">
-          <button class="game-action gold-button rounded-lg px-2 py-3 font-headline-sm disabled:cursor-not-allowed" type="button" data-game-action="hit" disabled>
-            要牌 <span class="block font-label-sm">HIT</span>
-          </button>
-          <button class="game-action surface-button rounded-lg px-2 py-3 font-headline-sm" type="button" data-game-action="stand" disabled>
-            停牌 <span class="block font-label-sm">STAND</span>
-          </button>
-        </div>
-      </div>
+            <button class="surface-button dialog-primary"
+                    type="button"
+                    data-modal-close>
 
-      <div class="text-center">
-        <p class="font-label-md tracking-widest text-primary">閒家</p>
-        <div class="mt-3 flex min-h-36 items-center justify-center gap-3" data-player-cards>
-          <div class="playing-card flex h-36 w-24 items-center justify-center rounded-xl border border-dashed border-outline/40 bg-surface-container-high/50 text-outline" aria-label="等待伺服器提供玩家手牌">
-            <span class="material-symbols-outlined text-3xl">style</span>
-          </div>
-          <div class="playing-card flex h-36 w-24 items-center justify-center rounded-xl border border-dashed border-outline/40 bg-surface-container-high/50 text-outline" aria-hidden="true">
-            <span class="material-symbols-outlined text-3xl">add</span>
-          </div>
-        </div>
-      </div>
+                關閉
+
+            </button>
+
+        </footer>
+
     </section>
 
-    <footer class="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-primary/20 pt-4 text-body-sm text-on-surface-variant">
-      <span>牌組狀態：<span class="text-outline">由伺服器提供</span></span>
-      <span>本局下注：<span class="text-outline" data-current-bet>—</span></span>
-      <span>現有籌碼：<span class="text-outline" data-current-chips>—</span></span>
-      <button class="surface-button rounded-lg px-4 py-2 font-label-md" type="button" data-next-round>重新取得狀態</button>
-    </footer>
-  </main>
+</div>
 
-  <div class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4" id="settings-modal" data-modal hidden aria-hidden="true">
-    <section class="game-status-card relative w-full max-w-md rounded-2xl border border-primary/30 p-6" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <button class="absolute right-4 top-4 text-outline hover:text-primary" type="button" aria-label="關閉設定" data-modal-close>
-        <span class="material-symbols-outlined">close</span>
-      </button>
-      <h2 class="mb-5 text-center font-headline-md text-primary" id="settings-title">遊戲設定</h2>
-      <label class="flex items-center justify-between border-b border-primary/10 py-3 font-body-md">
-        桌面音效<input type="checkbox" class="accent-yellow-500">
-      </label>
-      <label class="flex items-center justify-between border-b border-primary/10 py-3 font-body-md">
-        動畫效果<input type="checkbox" class="accent-yellow-500" checked>
-      </label>
-      <p class="mt-4 text-body-sm text-on-surface-variant">發牌規則及洗牌設定由遊戲服務管理。</p>
-      <button class="gold-button mt-5 w-full rounded-lg py-3 font-label-md" type="button" data-modal-close>完成</button>
+
+<!-- ================= SESSION EXPIRED ================= -->
+
+<div class="session-expired-overlay"
+     id="session-expired-modal"
+     hidden
+     aria-hidden="true">
+
+    <section class="vip-dialog session-expired-dialog"
+             role="alertdialog"
+             aria-modal="true"
+             aria-labelledby="session-expired-title"
+             aria-describedby="session-expired-description">
+
+        <div class="session-expired-icon">
+
+            <span class="material-symbols-outlined">
+                lock_clock
+            </span>
+
+        </div>
+
+        <p class="dialog-eyebrow">
+            SESSION EXPIRED
+        </p>
+
+        <h2 id="session-expired-title">
+            登入狀態已失效
+        </h2>
+
+        <p class="dialog-description"
+           id="session-expired-description">
+
+            伺服器拒絕目前的會員驗證，
+            請重新登入後再繼續操作。
+
+        </p>
+
+        <div class="session-expired-notice">
+
+            <span class="material-symbols-outlined">
+                info
+            </span>
+
+            <p>
+                重新登入後，牌局與籌碼狀態將以伺服器回傳資料為準。
+            </p>
+
+        </div>
+
+        <a class="gold-button dialog-primary"
+           href="login.html">
+
+            <span class="material-symbols-outlined">
+                login
+            </span>
+
+            重新登入
+
+        </a>
+
+        <a class="surface-button dialog-primary"
+           href="index.html">
+
+            返回首頁
+
+        </a>
+
     </section>
-  </div>
 
-  <div class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4" id="account-modal" data-modal hidden aria-hidden="true">
-    <section class="game-status-card relative w-full max-w-md rounded-2xl border border-primary/30 p-6 text-center" role="dialog" aria-modal="true" aria-labelledby="account-title">
-      <button class="absolute right-4 top-4 text-outline hover:text-primary" type="button" aria-label="關閉帳戶資料" data-modal-close>
-        <span class="material-symbols-outlined">close</span>
-      </button>
-      <span class="material-symbols-outlined text-4xl text-primary">person</span>
-      <h2 class="mt-2 font-headline-md text-primary" id="account-title">帳戶資料</h2>
-      <p class="mt-3 text-body-md text-on-surface-variant">
-        玩家名稱：<strong data-account-name>—</strong>
-      </p>
-      <button class="surface-button mt-5 w-full rounded-lg py-3 font-label-md" type="button" data-modal-close>關閉</button>
-    </section>
-  </div>
+</div>
 
-  <div class="modal-backdrop fixed inset-0 z-40 flex items-center justify-center p-4" id="exit-modal" data-modal hidden aria-hidden="true">
-    <section class="game-status-card relative w-full max-w-sm rounded-2xl border border-primary/30 p-6 text-center" role="dialog" aria-modal="true" aria-labelledby="exit-title">
-      <button class="absolute right-4 top-4 text-outline hover:text-primary" type="button" aria-label="關閉確認" data-modal-close>
-        <span class="material-symbols-outlined">close</span>
-      </button>
-      <h2 class="font-headline-md text-primary" id="exit-title">離開遊戲？</h2>
-      <p class="mt-3 text-body-md text-on-surface-variant">離開與未結算下注的處理方式須由遊戲服務確認。</p>
-      <div class="mt-5 grid grid-cols-2 gap-3">
-        <button class="surface-button rounded-lg py-3 font-label-md" type="button" data-modal-close>返回牌桌</button>
-        <a class="gold-button rounded-lg py-3 font-label-md" href="index.html">回到大廳</a>
-      </div>
-    </section>
-  </div>
 
-  <div class="toast fixed bottom-8 left-1/2 z-50 flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl" role="status" aria-live="polite" data-toast>
-    <span class="material-symbols-outlined text-primary" data-toast-icon>info</span>
-    <span data-toast-message></span>
-  </div>
+    <!-- ================= LEAVE GAME ================= -->
 
-  <script type="module" src="js/pages/game.js"></script>
+    <div class="modal-backdrop vip-modal"
+         id="exit-modal"
+         data-modal
+         hidden
+         aria-hidden="true">
+
+        <section class="vip-dialog"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="exit-title">
+
+            <button class="dialog-close"
+                    type="button"
+                    data-modal-close
+                    aria-label="關閉確認">
+
+                <span class="material-symbols-outlined">
+                    close
+                </span>
+
+            </button>
+
+            <div class="dialog-icon">
+
+                <span class="material-symbols-outlined">
+                    logout
+                </span>
+
+            </div>
+
+            <p class="dialog-eyebrow">
+                CONFIRM EXIT
+            </p>
+
+            <h2 id="exit-title">
+                確定離開遊戲？
+            </h2>
+
+            <p class="dialog-description">
+                你即將離開牌桌並返回大廳首頁。
+            </p>
+
+            <div class="exit-notice">
+
+                <span class="material-symbols-outlined">
+                    info
+                </span>
+
+                <p>
+                    未結算牌局及籌碼的處理方式，
+                    依伺服器目前的遊戲狀態為準。
+                </p>
+
+            </div>
+
+            <div class="dialog-actions">
+
+                <button class="surface-button"
+                        type="button"
+                        data-modal-close>
+
+                    取消
+
+                </button>
+
+                <a class="gold-button"
+                   href="./index.html">
+
+                    確認離開
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ================= TOAST ================= -->
+
+    <div class="toast fixed bottom-8 left-1/2 z-[70] flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl"
+         role="status"
+         data-toast>
+
+        <span class="material-symbols-outlined text-primary"
+              data-toast-icon>
+            info
+        </span>
+
+        <span data-toast-message></span>
+
+    </div>
+
+    <script type="module"
+            src="./js/pages/game.js"></script>
+
 </body>
 </html>

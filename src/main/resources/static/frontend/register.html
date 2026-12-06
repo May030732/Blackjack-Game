@@ -1,65 +1,569 @@
+
 <!DOCTYPE html>
 <html class="dark" lang="zh-Hant">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#00180a">
-  <title>建立會員帳號｜BLACKJACK 21</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-  <script src="css/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/auth.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#00180a">
+
+    <title>建立會員帳號｜BLACKJACK 21</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./css/tailwind.config.js"></script>
+
+    <!-- 共用 CSS -->
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/auth.css">
+
+    <!-- 註冊頁面專屬 CSS -->
+    <link rel="stylesheet" href="./css/register.css">
 </head>
-<body class="auth-shell flex min-h-screen flex-col items-center justify-center px-4 py-8 text-on-surface">
-  <a class="surface-button absolute left-5 top-5 flex items-center gap-2 rounded-full px-4 py-2 font-label-md" href="index.html">
-    <span class="material-symbols-outlined text-primary">west</span>返回首頁
-  </a>
-  <main class="auth-card relative my-8 w-full max-w-md rounded-2xl p-7 sm:p-10">
-    <header class="mb-7 text-center">
-      <div class="mb-3 text-4xl text-primary" aria-hidden="true">♠ ♥</div>
-      <p class="font-label-sm tracking-[0.3em] text-primary-fixed-dim">BLACKJACK 21</p>
-      <h1 class="mt-2 font-headline-md text-primary">建立會員帳號</h1>
-      <p class="mt-2 font-body-md text-on-surface-variant">建立帳戶以保存遊戲紀錄</p>
-    </header>
-    <form id="register-form" class="flex flex-col gap-4">
-      <label class="flex flex-col gap-2 font-label-md text-on-surface-variant" for="username">
-        會員名稱 <span class="font-body-sm text-outline">4–16 個英數字元</span>
-        <input class="auth-input h-12 rounded-lg px-4 font-body-md text-on-surface placeholder:text-outline focus:outline-none" autocomplete="username" id="username" name="username" placeholder="請輸入會員名稱" required minlength="4" maxlength="16" pattern="[A-Za-z0-9]+">
-      </label>
-      <label class="flex flex-col gap-2 font-label-md text-on-surface-variant" for="password">
-        設定密碼
-        <span class="relative flex">
-          <input class="auth-input h-12 w-full rounded-lg px-4 pr-12 font-body-md text-on-surface placeholder:text-outline focus:outline-none" autocomplete="new-password" id="password" name="password" type="password" placeholder="至少 6 個字元" required minlength="6">
-          <button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary-fixed-dim" id="toggle-password" type="button" aria-label="顯示密碼" aria-pressed="false">
-            <span class="material-symbols-outlined" data-password-icon>visibility</span>
-          </button>
+
+<body class="register-page">
+
+    <!-- 共用四角裝飾圖案 -->
+    <svg class="register-svg-definitions"
+         xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+        <defs>
+            <symbol id="corner-decoration" viewBox="0 0 100 100">
+
+                <path d="M4 96V20C4 11.1634 11.1634 4 20 4H96"
+                      stroke="currentColor"
+                      stroke-dasharray="3 3"
+                      stroke-width="1.5"/>
+
+                <path d="M12 96V26C12 18.268 18.268 12 26 12H96"
+                      stroke="currentColor"
+                      stroke-width="0.75"/>
+
+                <circle cx="26"
+                        cy="26"
+                        r="3"
+                        fill="currentColor"/>
+
+                <path d="M18 4L4 18M32 4L4 32"
+                      stroke="currentColor"
+                      stroke-width="0.5"/>
+
+            </symbol>
+        </defs>
+
+    </svg>
+
+    <main class="register-stage">
+
+        <!-- 背景 -->
+        <div class="register-background"
+             aria-hidden="true"></div>
+
+        <!-- 四角金色裝飾 -->
+        <div class="register-decorations"
+             aria-hidden="true">
+
+            <svg class="register-corner corner-top-left"
+                 viewBox="0 0 100 100"
+                 fill="none">
+                <use href="#corner-decoration"/>
+            </svg>
+
+            <svg class="register-corner corner-top-right"
+                 viewBox="0 0 100 100"
+                 fill="none">
+                <use href="#corner-decoration"/>
+            </svg>
+
+            <svg class="register-corner corner-bottom-left"
+                 viewBox="0 0 100 100"
+                 fill="none">
+                <use href="#corner-decoration"/>
+            </svg>
+
+            <svg class="register-corner corner-bottom-right"
+                 viewBox="0 0 100 100"
+                 fill="none">
+                <use href="#corner-decoration"/>
+            </svg>
+
+        </div>
+
+        <!-- 頂部導覽 -->
+        <header class="register-navigation">
+
+            <a class="register-back"
+               href="./index.html">
+
+                <span class="material-symbols-outlined">
+                    arrow_back
+                </span>
+
+                <span>
+                    返回首頁 / BACK TO HOME
+                </span>
+
+            </a>
+
+            <div class="register-salon">
+
+                <span class="salon-status"></span>
+
+                <span>VIP SALON 01</span>
+
+            </div>
+
+        </header>
+
+        <!-- 註冊卡片 -->
+        <div class="register-card-wrapper">
+
+            <div class="register-card-glow"
+                 aria-hidden="true"></div>
+
+            <section class="register-card"
+                     aria-labelledby="register-title">
+
+                <!-- 撲克牌浮水印 -->
+                <div class="register-watermark"
+                     aria-hidden="true">
+
+                    <span class="material-symbols-outlined">
+                        playing_cards
+                    </span>
+
+                </div>
+
+                <!-- 品牌標誌與標題 -->
+                <header class="register-header">
+
+                    <div class="register-logo"
+                         aria-hidden="true">
+
+                        <!-- 紅心 K -->
+                        <div class="playing-card is-red register-logo-card logo-king">
+
+                            <div class="logo-card-index">
+                                <span>K</span>
+                                <small>♥</small>
+                            </div>
+
+                            <span class="logo-card-suit">
+                                ♥
+                            </span>
+
+                            <div class="logo-card-index logo-card-bottom">
+                                <span>K</span>
+                                <small>♥</small>
+                            </div>
+
+                        </div>
+
+                        <!-- 黑桃 A -->
+                        <div class="playing-card register-logo-card logo-ace">
+
+                            <div class="logo-card-index">
+                                <span>A</span>
+                                <small>♠</small>
+                            </div>
+
+                            <span class="logo-card-suit">
+                                ♠
+                            </span>
+
+                            <div class="logo-card-index logo-card-bottom">
+                                <span>A</span>
+                                <small>♠</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <span class="register-brand">
+                        BLACKJACK 21
+                    </span>
+
+                    <h1 id="register-title">
+                        建立會員帳號
+                    </h1>
+
+                    <p class="register-subtitle">
+                        建立帳戶並保存你的遊戲紀錄
+                    </p>
+
+                </header>
+
+                <!-- 會員註冊表單 -->
+                <form id="register-form"
+                      class="register-form">
+
+                    <!-- 會員名稱 -->
+                    <div class="register-field">
+
+                        <label class="register-label"
+                               for="username">
+
+                            <span class="register-label-main">
+
+                                <span class="label-dot">●</span>
+
+                                會員名稱
+
+                            </span>
+
+                            <span class="register-label-english">
+                                MEMBER ID
+                            </span>
+
+                        </label>
+
+                        <div class="register-input-wrapper">
+
+                            <span class="material-symbols-outlined register-input-icon"
+                                  aria-hidden="true">
+                                person
+                            </span>
+
+                            <input class="auth-input register-input"
+                                   id="username"
+                                   name="username"
+                                   type="text"
+                                   autocomplete="username"
+                                   placeholder="請輸入會員名稱"
+                                   required
+                                   minlength="4"
+                                   maxlength="16"
+                                   pattern="[A-Za-z0-9]+"
+                                   aria-describedby="username-hint">
+
+                        </div>
+
+                        <div class="register-feedback"
+                             aria-live="polite">
+
+                            <p class="register-hint"
+                               id="username-hint">
+
+                                名稱需為 4–16 個英數字元
+
+                            </p>
+
+                            <span class="material-symbols-outlined feedback-icon"
+                                  id="username-check-icon"
+                                  aria-hidden="true"
+                                  hidden>
+
+                                check_circle
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 設定密碼 -->
+                    <div class="register-field">
+
+                        <label class="register-label"
+                               for="password">
+
+                            <span class="register-label-main">
+
+                                <span class="label-dot">●</span>
+
+                                設定密碼
+
+                            </span>
+
+                            <span class="register-label-english">
+                                SECURITY CODE
+                            </span>
+
+                        </label>
+
+                        <div class="register-input-wrapper">
+
+                            <span class="material-symbols-outlined register-input-icon"
+                                  aria-hidden="true">
+                                lock
+                            </span>
+
+                            <input class="auth-input register-input has-toggle"
+                                   id="password"
+                                   name="password"
+                                   type="password"
+                                   autocomplete="new-password"
+                                   placeholder="請設定密碼"
+                                   required
+                                   minlength="6"
+                                   aria-describedby="password-hint">
+
+                            <button class="register-password-toggle"
+                                    id="toggle-password"
+                                    type="button"
+                                    aria-label="顯示或隱藏密碼"
+                                    aria-pressed="false">
+
+                                <span class="material-symbols-outlined"
+                                      data-password-icon>
+
+                                    visibility
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="register-feedback"
+                             aria-live="polite">
+
+                            <p class="register-hint"
+                               id="password-hint">
+
+                                密碼至少需要 6 個字元
+
+                            </p>
+
+                            <span class="material-symbols-outlined feedback-icon"
+                                  id="password-check-icon"
+                                  aria-hidden="true"
+                                  hidden>
+
+                                check_circle
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 確認密碼 -->
+                    <div class="register-field">
+
+                        <label class="register-label"
+                               for="confirm-password">
+
+                            <span class="register-label-main">
+
+                                <span class="label-dot">●</span>
+
+                                確認密碼
+
+                            </span>
+
+                            <span class="register-label-english">
+                                CONFIRM CODE
+                            </span>
+
+                        </label>
+
+                        <div class="register-input-wrapper">
+
+                            <span class="material-symbols-outlined register-input-icon"
+                                  aria-hidden="true">
+
+                                lock_clock
+
+                            </span>
+
+                            <input class="auth-input register-input has-toggle"
+                                   id="confirm-password"
+                                   name="confirmPassword"
+                                   type="password"
+                                   autocomplete="new-password"
+                                   placeholder="請再次輸入密碼"
+                                   required
+                                   minlength="6"
+                                   aria-describedby="match-hint">
+
+                            <button class="register-password-toggle"
+                                    id="toggle-confirm-password"
+                                    type="button"
+                                    aria-label="顯示或隱藏確認密碼"
+                                    aria-pressed="false">
+
+                                <span class="material-symbols-outlined"
+                                      data-password-icon>
+
+                                    visibility
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <div class="register-feedback"
+                             aria-live="polite">
+
+                            <p class="register-hint"
+                               id="match-hint">
+
+                                重複輸入以確認無誤
+
+                            </p>
+
+                            <span class="material-symbols-outlined feedback-icon"
+                                  id="match-check-icon"
+                                  aria-hidden="true"
+                                  hidden>
+
+                                done_all
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 提交註冊 -->
+                    <button class="register-submit"
+                            id="register-submit"
+                            type="submit">
+
+                        <!-- 掃光動畫 -->
+                        <span class="register-button-shimmer"
+                              aria-hidden="true"></span>
+
+                        <!-- 正常按鈕內容 -->
+                        <span class="register-button-content"
+                              id="register-button-content">
+
+                            <span class="register-button-title">
+                                建立會員帳號
+                            </span>
+
+                            <span class="register-button-english">
+                                REGISTER
+                            </span>
+
+                        </span>
+
+                        <!-- Loading Spinner -->
+                        <span class="register-loading"
+                              id="register-loading"
+                              hidden>
+
+                            <span class="register-spinner"
+                                  aria-hidden="true"></span>
+
+                            <span>正在建立會員帳號...</span>
+
+                        </span>
+
+                    </button>
+
+                </form>
+
+                <!-- 裝飾分隔線 -->
+                <div class="register-divider"
+                     aria-hidden="true">
+
+                    <span class="divider-line"></span>
+
+                    <span class="divider-suits">
+                        ♠ ♦ ♣
+                    </span>
+
+                    <span class="divider-line"></span>
+
+                </div>
+
+                <!-- 其他操作 -->
+                <div class="register-footer-actions">
+
+                    <p class="register-login-link">
+
+                        已經有帳號？
+
+                        <a href="./login.html">
+
+                            立即登入 (BACK TO LOGIN)
+
+                        </a>
+
+                    </p>
+
+                    <a class="register-guest"
+                       href="./game.html">
+
+                        <span class="material-symbols-outlined">
+                            casino
+                        </span>
+
+                        <span>
+                            以訪客身分遊玩 (PLAY AS GUEST)
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- 頁尾 -->
+        <footer class="register-footer">
+
+            <p>
+                BLACKJACK 21 · Java Object-Oriented Programming Project
+            </p>
+
+            <p>
+                純學術模擬娛樂系統 · 無任何現金交易
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- 頂部通知 Toast -->
+    <div class="toast register-toast"
+         role="status"
+         aria-live="polite"
+         data-toast>
+
+        <span class="material-symbols-outlined register-toast-icon"
+              data-toast-icon>
+
+            info
+
         </span>
-      </label>
-      <label class="flex flex-col gap-2 font-label-md text-on-surface-variant" for="confirm-password">
-        確認密碼
-        <span class="relative flex">
-          <input class="auth-input h-12 w-full rounded-lg px-4 pr-12 font-body-md text-on-surface placeholder:text-outline focus:outline-none" autocomplete="new-password" id="confirm-password" name="confirmPassword" type="password" placeholder="再次輸入密碼" required minlength="6">
-          <button class="absolute right-3 top-1/2 -translate-y-1/2 text-primary-fixed-dim" id="toggle-confirm-password" type="button" aria-label="顯示確認密碼" aria-pressed="false">
-            <span class="material-symbols-outlined" data-password-icon>visibility</span>
-          </button>
-        </span>
-      </label>
-      <button class="gold-button mt-2 flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 font-headline-sm font-bold shadow-lg disabled:cursor-wait disabled:opacity-60" type="submit">
-        <span class="material-symbols-outlined">how_to_reg</span>建立會員帳號
-      </button>
-    </form>
-    <div class="my-6 flex items-center gap-3 text-primary/50"><span class="h-px flex-1 bg-primary/20"></span>♠ ♦ ♣<span class="h-px flex-1 bg-primary/20"></span></div>
-    <p class="text-center font-body-md text-on-surface-variant">已經有帳號？ <a class="text-primary underline-offset-4 hover:underline" href="login.html">立即登入</a></p>
-    <p class="mt-6 text-center font-body-sm text-outline">註冊功能需連接後端 API 後啟用。</p>
-  </main>
-  <div class="toast fixed bottom-8 left-1/2 z-50 flex items-center gap-3 rounded-lg bg-surface-container-high px-6 py-3 shadow-2xl" role="status" aria-live="polite" data-toast>
-    <span class="material-symbols-outlined text-primary" data-toast-icon>info</span><span data-toast-message></span>
-  </div>
-  <script type="module" src="js/pages/register.js"></script>
+
+        <div class="register-toast-content">
+
+            <p class="register-toast-title"
+               id="register-toast-title">
+
+                系統通知
+
+            </p>
+
+            <p class="register-toast-message"
+               data-toast-message></p>
+
+        </div>
+
+    </div>
+
+    <!-- 註冊頁面 JavaScript -->
+    <script type="module" src="./js/pages/register.js"></script>
+
 </body>
+
 </html>

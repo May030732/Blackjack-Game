@@ -1,0 +1,1162 @@
+
+/* ========================================
+   BLACKJACK 21 - Register Page
+   ======================================== */
+
+
+/* ---------- 基礎設定 ---------- */
+
+.register-page {
+    --register-primary: #ffd682;
+    --register-gold: #e5b95c;
+    --register-gold-dim: #edc062;
+    --register-secondary: #97d4aa;
+    --register-success: #b2f1c5;
+    --register-error: #ffb4ab;
+    --register-text: #c5eccf;
+    --register-muted: #9cb5a7;
+    --register-outline: #9a8f7e;
+    --register-serif: "Noto Serif", serif;
+    --register-sans: "Noto Sans", sans-serif;
+
+    margin: 0;
+    min-height: 100vh;
+
+    color: var(--register-text);
+    background: #00180a;
+
+    font-family: var(--register-sans);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.register-page *,
+.register-page *::before,
+.register-page *::after {
+    box-sizing: border-box;
+}
+
+.register-page [hidden] {
+    display: none !important;
+}
+
+.register-page a {
+    text-decoration: none;
+}
+
+.register-page ::selection {
+    background: var(--register-primary);
+    color: #402d00;
+}
+
+.register-svg-definitions {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+
+/* ---------- 頁面容器 ---------- */
+
+.register-stage {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 32px;
+
+    overflow: hidden;
+}
+
+
+/* ---------- 背景 ---------- */
+
+.register-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background: radial-gradient(
+        circle at 50% 45%,
+        #165333 0%,
+        #0d301d 45%,
+        #00180a 90%
+    );
+
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+
+/* ---------- 四角裝飾 ---------- */
+
+.register-decorations {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+}
+
+.register-corner {
+    position: absolute;
+
+    width: 96px;
+    height: 96px;
+
+    color: var(--register-primary);
+    opacity: 0.25;
+}
+
+.corner-top-left {
+    top: 24px;
+    left: 24px;
+}
+
+.corner-top-right {
+    top: 24px;
+    right: 24px;
+
+    transform: rotate(90deg);
+}
+
+.corner-bottom-left {
+    bottom: 24px;
+    left: 24px;
+
+    transform: rotate(-90deg);
+}
+
+.corner-bottom-right {
+    bottom: 24px;
+    right: 24px;
+
+    transform: rotate(180deg);
+}
+
+
+/* ---------- 頂部導覽 ---------- */
+
+.register-navigation {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 1152px;
+
+    margin: 0 auto 16px;
+    padding: 0 8px;
+}
+
+.register-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+
+    color: var(--register-text);
+    background: rgba(1, 37, 19, 0.6);
+
+    border-radius: 5px;
+
+    font-family: var(--register-serif);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.1em;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+    transition:
+        background 300ms ease,
+        color 300ms ease;
+}
+
+.register-back .material-symbols-outlined {
+    color: var(--register-primary);
+    font-size: 18px;
+
+    transition: transform 300ms ease;
+}
+
+.register-back:hover {
+    color: var(--register-primary);
+    background: #193b27;
+}
+
+.register-back:hover .material-symbols-outlined {
+    transform: translateX(-4px);
+}
+
+.register-salon {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--register-outline);
+
+    font-family: var(--register-serif);
+    font-size: 10px;
+
+    letter-spacing: 0.1em;
+}
+
+.salon-status {
+    width: 6px;
+    height: 6px;
+
+    background: var(--register-success);
+    border-radius: 50%;
+}
+
+
+/* ---------- 註冊卡片容器 ---------- */
+
+.register-card-wrapper {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    max-width: 460px;
+
+    margin: auto 0;
+}
+
+.register-card-glow {
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 214, 130, 0.2),
+        rgba(13, 48, 29, 0.4),
+        transparent
+    );
+
+    border-radius: 24px;
+
+    filter: blur(4px);
+}
+
+.register-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    padding: 32px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 31, 14, 0.95),
+        rgba(0, 24, 10, 0.95),
+        rgba(0, 18, 7, 0.95)
+    );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(229, 185, 92, 0.12);
+
+    backdrop-filter: blur(12px);
+
+    overflow: hidden;
+}
+
+
+/* ---------- 撲克牌浮水印 ---------- */
+
+.register-watermark {
+    position: absolute;
+    top: -32px;
+    right: -32px;
+
+    width: 160px;
+    height: 160px;
+
+    color: var(--register-primary);
+
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.register-watermark .material-symbols-outlined {
+    font-size: 140px;
+    font-variation-settings: "FILL" 1;
+}
+
+
+/* ---------- 卡片標題 ---------- */
+
+.register-header {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 24px;
+
+    text-align: center;
+}
+
+
+/* ---------- 交疊撲克牌 Logo ---------- */
+
+.register-logo {
+    position: relative;
+
+    width: 80px;
+    height: 64px;
+
+    margin-bottom: 12px;
+
+    user-select: none;
+}
+
+.register-logo-card {
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 44px;
+    height: 60px;
+
+    padding: 4px;
+
+    background: #fcfaf2;
+    border-radius: 4px;
+}
+
+.logo-king {
+    top: 4px;
+    left: 24px;
+
+    color: #c92a2a;
+
+    transform: rotate(12deg);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.logo-ace {
+    top: 0;
+    left: 8px;
+    z-index: 2;
+
+    color: #1c1e21;
+
+    transform: rotate(-6deg);
+
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.logo-card-index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: var(--register-serif);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.logo-card-index small {
+    font-size: 9px;
+}
+
+.logo-card-bottom {
+    transform: rotate(180deg);
+}
+
+.logo-card-suit {
+    align-self: center;
+
+    font-size: 12px;
+    line-height: 1;
+}
+
+
+/* ---------- 品牌文字 ---------- */
+
+.register-brand {
+    margin-bottom: 4px;
+
+    color: var(--register-primary);
+
+    font-family: var(--register-serif);
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.25em;
+}
+
+.register-header h1 {
+    margin: 0 0 6px;
+
+    color: #f4f6f4;
+
+    font-family: var(--register-serif);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+
+    letter-spacing: 0.04em;
+}
+
+.register-subtitle {
+    margin: 0;
+
+    color: var(--register-muted);
+
+    font-size: 14px;
+    line-height: 20px;
+}
+
+
+/* ---------- 註冊表單 ---------- */
+
+.register-form {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+/* ---------- 欄位標籤 ---------- */
+
+.register-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    font-family: var(--register-serif);
+    font-weight: 600;
+}
+
+.register-label-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #f4f6f4;
+
+    font-size: 12px;
+    letter-spacing: 0.06em;
+}
+
+.label-dot {
+    color: var(--register-primary);
+    font-size: 8px;
+}
+
+.register-label-english {
+    color: var(--register-outline);
+
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+
+
+/* ---------- 輸入欄位 ---------- */
+
+.register-input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.register-input {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 16px 10px 40px;
+
+    color: var(--register-text);
+    background: #001207;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-family: var(--register-sans);
+    font-size: 14px;
+    line-height: 20px;
+
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.register-input.has-toggle {
+    padding-right: 44px;
+}
+
+.register-input::placeholder {
+    color: rgba(154, 143, 126, 0.6);
+}
+
+.register-input:focus {
+    outline: none;
+
+    border-color: var(--register-primary);
+
+    box-shadow: 0 0 0 1px rgba(255, 214, 130, 0.4);
+}
+
+.register-input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ---------- 輸入欄位圖示 ---------- */
+
+.register-input-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+
+    color: var(--register-outline);
+
+    font-size: 18px;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+    transition: color 200ms ease;
+}
+
+.register-input-wrapper:focus-within .register-input-icon {
+    color: var(--register-primary);
+}
+
+
+/* ---------- 密碼顯示切換 ---------- */
+
+.register-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+
+    color: var(--register-outline);
+    background: transparent;
+
+    border: none;
+    border-radius: 4px;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+
+    transition: color 200ms ease;
+}
+
+.register-password-toggle .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.register-password-toggle:hover {
+    color: var(--register-primary);
+}
+
+.register-password-toggle:focus-visible {
+    outline: 1px solid var(--register-primary);
+    outline-offset: 2px;
+}
+
+
+/* ---------- 即時驗證提示 ---------- */
+
+.register-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    min-height: 16px;
+
+    padding: 0 4px;
+}
+
+.register-hint {
+    margin: 0;
+
+    color: var(--register-muted);
+
+    font-size: 12px;
+    line-height: 16px;
+
+    transition: color 200ms ease;
+}
+
+.feedback-icon {
+    flex-shrink: 0;
+
+    color: var(--register-success);
+
+    font-size: 16px;
+}
+
+
+/* 驗證成功 */
+
+.register-hint.is-valid {
+    color: var(--register-success);
+}
+
+.register-input.is-valid {
+    border-color: var(--register-success);
+
+    box-shadow:
+        0 0 0 1px rgba(178, 241, 197, 0.2);
+}
+
+
+/* 驗證失敗 */
+
+.register-hint.is-invalid {
+    color: var(--register-error);
+}
+
+.register-input.is-invalid {
+    border-color: var(--register-error);
+
+    box-shadow:
+        0 0 0 1px rgba(255, 180, 171, 0.2);
+}
+
+
+/* ---------- 註冊按鈕 ---------- */
+
+.register-submit {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 60px;
+
+    margin-top: 8px;
+    padding: 12px 24px;
+
+    color: #261900;
+
+    background: linear-gradient(
+        90deg,
+        #a67c2e,
+        #e5b95c,
+        #a67c2e
+    );
+
+    border: none;
+    border-radius: 5px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    cursor: pointer;
+    overflow: hidden;
+
+    transition:
+        filter 200ms ease,
+        transform 200ms ease,
+        opacity 200ms ease;
+}
+
+.register-submit:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.register-submit:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.register-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+
+/* ---------- 按鈕掃光動畫 ---------- */
+
+.register-button-shimmer {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+
+    transform: translateX(-100%);
+
+    pointer-events: none;
+
+    transition: transform 1000ms ease;
+}
+
+.register-submit:hover:not(:disabled)
+.register-button-shimmer {
+    transform: translateX(100%);
+}
+
+
+/* ---------- 按鈕文字 ---------- */
+
+.register-button-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    font-family: var(--register-serif);
+}
+
+.register-button-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+
+    letter-spacing: 0.04em;
+}
+
+.register-button-english {
+    margin-top: 2px;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 14px;
+
+    letter-spacing: 0.2em;
+
+    opacity: 0.9;
+}
+
+
+/* ---------- Loading Spinner ---------- */
+
+.register-loading {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-family: var(--register-serif);
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+}
+
+.register-spinner {
+    width: 20px;
+    height: 20px;
+
+    border: 3px solid rgba(38, 25, 0, 0.25);
+    border-top-color: #261900;
+
+    border-radius: 50%;
+
+    animation: register-spin 800ms linear infinite;
+}
+
+@keyframes register-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ---------- 裝飾分隔線 ---------- */
+
+.register-divider {
+    display: flex;
+    align-items: center;
+
+    margin: 4px 0;
+    padding: 16px 0;
+}
+
+.divider-line {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #4e4637,
+        transparent
+    );
+}
+
+.divider-suits {
+    padding: 0 12px;
+
+    color: var(--register-primary);
+
+    font-size: 10px;
+    letter-spacing: 0.25em;
+
+    opacity: 0.7;
+}
+
+
+/* ---------- 其他操作 ---------- */
+
+.register-footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.register-login-link {
+    margin: 0;
+
+    color: #d1c5b2;
+
+    font-size: 14px;
+    line-height: 22px;
+
+    text-align: center;
+}
+
+.register-login-link a {
+    margin-left: 4px;
+
+    color: var(--register-primary);
+
+    font-family: var(--register-serif);
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    transition: color 200ms ease;
+}
+
+.register-login-link a:hover {
+    color: #ffdea1;
+}
+
+
+/* ---------- 訪客遊玩 ---------- */
+
+.register-guest {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 6px 16px;
+
+    color: var(--register-outline);
+    background: rgba(13, 48, 29, 0.6);
+
+    border-radius: 999px;
+
+    font-family: var(--register-serif);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.06em;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease;
+}
+
+.register-guest .material-symbols-outlined {
+    color: var(--register-primary);
+    font-size: 14px;
+}
+
+.register-guest:hover {
+    color: var(--register-text);
+    background: #193b27;
+}
+
+
+/* ---------- 頁尾 ---------- */
+
+.register-footer {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 12px;
+
+    width: 100%;
+
+    margin-top: 16px;
+    padding: 0 16px;
+
+    text-align: center;
+}
+
+.register-footer p {
+    margin: 0;
+
+    color: var(--register-outline);
+
+    font-size: 12px;
+    line-height: 18px;
+
+    letter-spacing: 0.04em;
+}
+
+
+/* ---------- 頂部 Toast ---------- */
+
+.register-page .register-toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    bottom: auto;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: calc(100% - 32px);
+    max-width: 448px;
+
+    padding: 16px;
+
+    background: #0d301d;
+
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translate(-50%, -24px);
+
+    transition:
+        opacity 500ms ease,
+        transform 500ms ease;
+}
+
+.register-page .register-toast.is-visible {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+.register-toast-icon {
+    flex-shrink: 0;
+
+    color: var(--register-primary);
+
+    font-size: 26px;
+    font-variation-settings: "FILL" 1;
+}
+
+.register-toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.register-toast-title {
+    margin: 0;
+
+    color: var(--register-primary);
+
+    font-family: var(--register-serif);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+}
+
+.register-toast-message {
+    margin: 0;
+
+    color: var(--register-text);
+
+    font-size: 12px;
+    line-height: 18px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------- Toast 成功狀態 ---------- */
+
+.register-toast[data-kind="success"] {
+    border: 1px solid rgba(178, 241, 197, 0.2);
+}
+
+
+/* ---------- Toast 失敗狀態 ---------- */
+
+.register-toast[data-kind="error"] {
+    border: 1px solid rgba(255, 180, 171, 0.4);
+}
+
+.register-toast[data-kind="error"] .register-toast-title,
+.register-toast[data-kind="error"] .register-toast-icon {
+    color: var(--register-error);
+}
+
+
+/* ---------- 鍵盤操作 ---------- */
+
+.register-page a:focus-visible,
+.register-page button:focus-visible {
+    outline: 2px solid var(--register-primary);
+    outline-offset: 3px;
+}
+
+
+/* ---------- 響應式設計 ---------- */
+
+@media (max-width: 639px) {
+
+    .register-stage {
+        padding: 16px;
+    }
+
+    .register-navigation {
+        margin-bottom: 24px;
+        padding: 0;
+    }
+
+    .register-salon {
+        display: none;
+    }
+
+    .register-corner {
+        width: 64px;
+        height: 64px;
+    }
+
+    .corner-top-left {
+        top: 12px;
+        left: 12px;
+    }
+
+    .corner-top-right {
+        top: 12px;
+        right: 12px;
+    }
+
+    .corner-bottom-left {
+        bottom: 12px;
+        left: 12px;
+    }
+
+    .corner-bottom-right {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .register-card {
+        padding: 24px;
+    }
+
+    .register-footer {
+        margin-top: 24px;
+        padding: 0 8px;
+    }
+
+    .register-footer p {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .register-card {
+        padding: 20px;
+    }
+
+    .register-label-english {
+        font-size: 9px;
+    }
+
+    .register-guest {
+        padding: 6px 10px;
+        font-size: 9px;
+    }
+
+    .register-login-link {
+        font-size: 12px;
+    }
+
+    .register-login-link a {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ---------- 減少動畫偏好 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .register-page *,
+    .register-page *::before,
+    .register-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

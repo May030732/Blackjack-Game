@@ -921,7 +921,36 @@ function getDealerScore(state) {
     );
 
 }
+function getDealerDisplayScore(state) {
 
+    const cards = state.dealerCards;
+
+    if (cards.length === 0) {
+        return "—";
+    }
+
+    const visibleCards = cards.filter(
+        (card) => !card.hidden
+    );
+
+    const hasHiddenCards = cards.some(
+        (card) => card.hidden
+    );
+
+    if (hasHiddenCards) {
+
+        const visibleScore =
+            calculateHandScore(visibleCards);
+
+        return Number.isInteger(visibleScore)
+            ? `${visibleScore} + ?`
+            : "?";
+    }
+
+    return formatNumber(
+        getDealerScore(state)
+    );
+}
 
 /* ========================================
    SETTLEMENT DISPLAY TYPE
@@ -1111,11 +1140,10 @@ function updateHandStatus(
     const isBlackjack =
         type === settlementTypes.blackjack;
 
-    dealerScorePill.hidden =
-        !Number.isInteger(dealerTotal);
+    dealerScorePill.hidden = false;
 
     dealerScoreElement.textContent =
-        formatNumber(dealerTotal);
+    getDealerDisplayScore(state);
 
     dealerScorePill.classList.toggle(
         "is-bust",
@@ -1500,7 +1528,9 @@ function resetHandVisuals() {
 
     dealerBustBadge.hidden = true;
 
-    dealerScorePill.hidden = true;
+    dealerScorePill.hidden = false;
+
+    dealerScoreElement.textContent = "—";
 
     playerScorePill.classList.remove(
         "is-bust"
@@ -2103,6 +2133,14 @@ settlementNextButton.addEventListener(
         settlementPanel.hidden = true;
 
         resetHandVisuals();
+
+        // 清除上一局的牌組顯示
+        renderCards(dealerCards, []);
+        renderCards(playerCards, []);
+
+        // 重置雙方顯示點數
+        dealerScoreElement.textContent = "—";
+        playerScore.textContent = "—";
 
         controlZone.classList.remove(
             "is-settlement-hidden"

@@ -71,13 +71,41 @@ public class MemberController {
                     .body(Map.of("error", "會員姓名或密碼錯誤。"));
         }
 
-        // 登入成功後，將會員 ID 和名稱存進伺服器的 session。
+        // 登入後更新 Session ID，並儲存會員身分。
         HttpSession session = request.getSession();
         request.changeSessionId();
         session.setAttribute("memberUid", uid);
         session.setAttribute("memberName", username);
 
         return ResponseEntity.ok(Map.of("uid", uid, "username", username));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(HttpServletRequest request) {
+        // 取得現有 Session。若 Session 已經失效，仍回傳登出成功。
+        HttpSession session = request.getSession(false);
+
+        if (session != null) {
+            session.invalidate();
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/whoami")
+    public ResponseEntity<?> whoAmI(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+
+        if (session == null
+                || !(session.getAttribute("memberUid") instanceof Integer uid)
+                || !(session.getAttribute("memberName") instanceof String username)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "uid", uid,
+                "username", username
+        ));
     }
 
     public record Credentials(String username, String password) {}

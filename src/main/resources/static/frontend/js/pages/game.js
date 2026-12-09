@@ -5,8 +5,11 @@ import {
     closeModal
 } from "../common/ui.js";
 
+import "./game-debug.js";
+
 import {
     getGameState,
+    restartGame,
     sendGameAction
 } from "../api/game-api.js";
 
@@ -2310,6 +2313,15 @@ initializeGameAccount();
 
 updateControls();
 
+// 重新進入牌桌時，若上次籌碼已用盡，就開一場新遊戲。
 await updateGame(
-    getGameState
+    async () => {
+
+        const state = await getGameState();
+
+        return state.phase === "game-over"
+            ? restartGame()
+            : state;
+
+    }
 );

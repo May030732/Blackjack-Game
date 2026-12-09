@@ -15,6 +15,11 @@ public class Deck {
         shuffle();
     }
 
+    // 指定發牌順序，不洗牌（Demo 測試牌局用）。
+    Deck(List<Card> stackedCards) {
+        this.cards = new ArrayList<>(stackedCards);
+    }
+
     private void initialize() {
         cards.clear();
         for (Suit suit : Suit.values()) {

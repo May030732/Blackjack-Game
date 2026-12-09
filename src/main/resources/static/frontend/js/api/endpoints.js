@@ -4,5 +4,6 @@ export const API_ENDPOINTS = Object.freeze({
   register: "/api/members/register",
   gameState: "/api/game/state",
   gameAction: "/api/game/action",
+  gameRestart: "/api/game/restart",
   history: "/api/history",
 });

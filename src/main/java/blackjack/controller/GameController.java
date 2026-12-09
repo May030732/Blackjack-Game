@@ -3,6 +3,7 @@ package blackjack.controller;
 import blackjack.model.BlackJackGame;
 import blackjack.model.Card;
 import blackjack.model.Dealer;
+import blackjack.model.DebugScenario;
 import blackjack.model.GameRecord;
 import blackjack.model.GameState;
 import blackjack.repository.HistoryRepository;
@@ -61,6 +62,29 @@ public class GameController {
         }
     }
 
+    // 籌碼輸光後開新局：只重置牌局，保留會員登入狀態。
+    @PostMapping("/restart")
+    public ResponseEntity<?> restart(HttpSession session) {
+        synchronized (session) {
+            BlackJackGame game = getGame(session);
+
+            // 只有籌碼用盡時才能重置，避免牌局中途被洗掉。
+            if (game.getState() == GameState.GAME_OVER) {
+                try {
+                    saveSettledRound(game, session);
+                } catch (DataAccessException e) {
+                    return ResponseEntity.internalServerError().body(Map.of(
+                            "error", "對局紀錄暫時無法儲存，請稍後再試。"));
+                }
+
+                session.removeAttribute("blackjackGame");
+                game = getGame(session);
+            }
+
+            return ResponseEntity.ok(toView(game, session));
+        }
+    }
+
     @PostMapping("/action")
     public ResponseEntity<?> act(
             @RequestBody GameAction request, HttpSession session) {
@@ -80,29 +104,40 @@ public class GameController {
                     case "bet" -> {
                         int chipsBeforeBet = game.getPlayer().getChips();
 
-                        if (request.bet() == null || !game.startRound(request.bet())) {
+                        DebugScenario scenario =
+                                (DebugScenario) session.getAttribute("debugNext");
+
+                        if (request.bet() == null || !(scenario == null
+                                ? game.startRound(request.bet())
+                                : game.startRound(request.bet(), scenario.createDeck()))) {
                             return badRequest("目前無法下注，請確認牌局狀態和下注金額。");
                         }
 
                         // 記下下注前的籌碼，供結算摘要使用。
                         session.setAttribute("roundStartingChips", chipsBeforeBet);
 
+                        // 劇本只用一次。
+                        session.removeAttribute("debugNext");
+                        session.setAttribute("debugRound", scenario);
+
                         // 記下這一局所屬的會員，供戰績存檔使用。
-                        if (session.getAttribute("memberUid") instanceof Integer uid) {
+                        // 測試牌局不寫入戰績。
+                        if (scenario == null
+                                && session.getAttribute("memberUid") instanceof Integer uid) {
                             session.setAttribute(
                                     "roundHistory",
                                     new RoundHistory(uid, chipsBeforeBet));
                         }
                     }
                     case "hit" -> {
-                        if (game.getState() != GameState.PLAYER_TURN) {
+                        if (!availableActions(game, session).contains("hit")) {
                             return badRequest("目前還不能要牌。");
                         }
 
                         game.hit();
                     }
                     case "stand" -> {
-                        if (game.getState() != GameState.PLAYER_TURN) {
+                        if (!availableActions(game, session).contains("stand")) {
                             return badRequest("目前還不能停牌。");
                         }
 
@@ -148,6 +183,22 @@ public class GameController {
         session.removeAttribute("roundHistory");
     }
 
+    private List<String> availableActions(BlackJackGame game, HttpSession session) {
+        return switch (game.getState()) {
+            case READY, ROUND_OVER -> List.of("bet");
+            case PLAYER_TURN -> {
+                // 測試牌局只開放劇本指定的下一步。
+                if (session.getAttribute("debugRound") instanceof DebugScenario scenario) {
+                    int step = game.getPlayer().getHand().getCards().size() - 2;
+                    yield List.of(scenario.getActions().get(step));
+                }
+
+                yield List.of("hit", "stand");
+            }
+            case DEALER_TURN, GAME_OVER -> List.of();
+        };
+    }
+
     private BlackJackGame getGame(HttpSession session) {
         BlackJackGame game = (BlackJackGame) session.getAttribute("blackjackGame");
 
@@ -155,6 +206,7 @@ public class GameController {
             game = new BlackJackGame();
             session.setAttribute("blackjackGame", game);
             session.removeAttribute("roundStartingChips");
+            session.removeAttribute("debugRound");
         }
 
         return game;
@@ -171,11 +223,7 @@ public class GameController {
             case GAME_OVER -> "game-over";
         };
 
-        List<String> actions = switch (state) {
-            case READY, ROUND_OVER -> List.of("bet");
-            case PLAYER_TURN -> List.of("hit", "stand");
-            case DEALER_TURN, GAME_OVER -> List.of();
-        };
+        List<String> actions = availableActions(game, session);
 
         String result = game.getResult() == null ? null : game.getResult().name();
         int playerScore = game.getPlayer().getHand().calculateScore();

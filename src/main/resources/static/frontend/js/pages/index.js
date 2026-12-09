@@ -1,5 +1,9 @@
 import { showToast } from "../common/ui.js";
-import { setGuestMode } from "../common/auth-state.js";
+import {
+    setGuestMode,
+    saveMember,
+    clearAccountState
+} from "../common/auth-state.js";
 
 
 /* ========================================
@@ -7,14 +11,116 @@ import { setGuestMode } from "../common/auth-state.js";
    ======================================== */
 
 
-// 設定訪客身分
-const guestButton = document.querySelector(
-    "[data-guest-entry]"
+// 首頁的會員登入入口
+const loginLink = document.querySelector(
+    '[data-home-action="login"]'
 );
 
-guestButton?.addEventListener("click", () => {
+// 目前登入中的會員；null 代表未登入
+let currentMember = null;
+let memberCheck = Promise.resolve();
+
+
+// 向後端確認登入狀態，並同步首頁顯示
+async function syncMember() {
+
+    try {
+
+        const response = await fetch("/api/members/whoami", {
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        if (response.ok) {
+
+            currentMember = await response.json();
+            saveMember(currentMember);
+
+        } else if (response.status === 401) {
+
+            currentMember = null;
+            clearAccountState();
+
+        }
+
+    } catch {
+        // 無法連線時維持原本畫面
+    }
+
+    renderLoginEntry();
+
+}
+
+
+// 已登入時，把「會員登入」換成「繼續遊戲」
+function renderLoginEntry() {
+
+    if (!loginLink) {
+        return;
+    }
+
+    const label = loginLink.querySelector(
+        ".action-main span:last-child"
+    );
+
+    const english = loginLink.querySelector(
+        ".action-english"
+    );
+
+    loginLink.href = currentMember
+        ? "./game.html"
+        : "./login.html";
+
+    label.textContent = currentMember
+        ? `繼續遊戲（${currentMember.username}）`
+        : "會員登入";
+
+    english.textContent = currentMember
+        ? "CONTINUE"
+        : "MEMBER LOGIN";
+
+}
+
+
+// 會員改用訪客身分前先確認，同意後才登出
+async function enterAsGuest() {
+
+    if (currentMember) {
+
+        const agreed = window.confirm(
+            `目前以「${currentMember.username}」登入中，改用訪客遊玩會登出。要繼續嗎？`
+        );
+
+        if (!agreed) {
+            return false;
+        }
+
+        try {
+
+            const response = await fetch("/api/game/guest", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+        } catch {
+
+            showToast("無法切換訪客模式，請稍後再試。", "error");
+            return false;
+
+        }
+
+        currentMember = null;
+
+    }
+
     setGuestMode();
-});
+    return true;
+
+}
 
 
 // 各入口的操作提示
@@ -51,7 +157,7 @@ let isNavigating = false;
 // 註冊操作事件
 actionLinks.forEach((link) => {
 
-    link.addEventListener("click", (event) => {
+    link.addEventListener("click", async (event) => {
 
         // 保留瀏覽器原生的新分頁操作
         if (
@@ -65,7 +171,7 @@ actionLinks.forEach((link) => {
         }
 
         const action = link.dataset.homeAction;
-        const feedback = actionFeedback[action];
+        let feedback = actionFeedback[action];
 
         // 未定義的操作維持原本連結功能
         if (!feedback) {
@@ -79,6 +185,21 @@ actionLinks.forEach((link) => {
         }
 
         isNavigating = true;
+
+        // 等登入狀態確認完畢再決定去向
+        await memberCheck;
+
+        if (action === "guest" && !(await enterAsGuest())) {
+            isNavigating = false;
+            return;
+        }
+
+        if (action === "login" && currentMember) {
+            feedback = {
+                message: "返回虛擬賭桌...",
+                icon: "casino"
+            };
+        }
 
         // 使用共用 UI 模組顯示提示
         showToast(
@@ -108,5 +229,7 @@ window.addEventListener("pageshow", () => {
 
     document.querySelector("[data-toast]")
         ?.classList.remove("is-visible");
+
+    memberCheck = syncMember();
 
 });

@@ -27,6 +27,10 @@ public class BlackJackGame {
     }
 
     public boolean startRound(int bet) {
+        return startRound(bet, new Deck());
+    }
+
+    public boolean startRound(int bet, Deck roundDeck) {
 
     if (state != GameState.READY &&
         state != GameState.ROUND_OVER) {
@@ -41,7 +45,7 @@ public class BlackJackGame {
     resetRound();
 
     
-    deck = new Deck();
+    deck = roundDeck;
 
     currentBet = bet;
     result = null;

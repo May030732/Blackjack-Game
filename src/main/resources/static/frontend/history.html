@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLACKJACK 21 | 個人歷史對局紀錄</title>
+    <title>BLACKJACK 21 | 歷史對局紀錄</title>
 
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&display=swap">
@@ -12,7 +12,6 @@
 </head>
 
 <body class="history-page">
-    <!-- 1. 左側導覽列 -->
     <aside class="sidebar">
         <div>
             <div class="brand">
@@ -46,7 +45,6 @@
     </aside>
 
     <div class="workspace">
-        <!-- 2. 頂部資訊列 -->
         <header class="topbar">
             <span class="salon">● MONTE CARLO VIP SALON 01</span>
 
@@ -67,27 +65,25 @@
         </header>
 
         <main>
-            <!-- 3. 頁面標題 -->
             <header class="page-heading">
                 <div class="heading-group">
                     <span class="spade">♠</span>
 
                     <div>
                         <h1>
-                            個人歷史對局紀錄
+                            歷史對局紀錄
                             <small>GAME HISTORY</small>
                         </h1>
 
                         <p>
                             查看個人遊戲結果、歷史勝率與籌碼變化，
-                            回顧每一局廿一點的遊戲紀錄。
+                            回顧每一局遊戲紀錄。
                         </p>
                     </div>
                 </div>
             </header>
 
-            <!-- 4. 統計資訊 -->
-            <section class="summary" aria-label="個人歷史紀錄統計">
+            <section class="summary" aria-label="目前顯示紀錄的統計">
                 <article>
                     <div class="card-heading">
                         <span class="material-symbols-outlined">style</span>
@@ -116,7 +112,6 @@
                 </article>
             </section>
 
-            <!-- 5. 個人查詢區域 -->
             <section class="search-panel">
                 <form id="searchForm">
                     <div class="search-input">
@@ -124,10 +119,11 @@
                         <input
                             type="text"
                             id="playerName"
-                            aria-label="目前會員名稱"
-                            placeholder="尚未取得會員資料"
+                            aria-label="玩家名稱"
+                            placeholder="輸入完整玩家名稱"
                             autocomplete="off"
-                            readonly
+                            required
+                            disabled
                         >
                     </div>
 
@@ -137,13 +133,13 @@
                         type="submit"
                         disabled
                     >
-                        <span class="material-symbols-outlined">refresh</span>
-                        重新整理
+                        <span class="material-symbols-outlined">search</span>
+                        查詢
                     </button>
 
                     <span class="filter">
                         查詢範圍：
-                        <strong id="filterLabel">個人歷史紀錄</strong>
+                        <strong id="filterLabel">全部會員</strong>
                     </span>
                 </form>
 
@@ -158,7 +154,6 @@
                 </div>
             </section>
 
-            <!-- 6. 歷史紀錄表格 -->
             <section class="table-panel">
                 <div class="table-scroll">
                     <table>
@@ -176,12 +171,10 @@
                             </tr>
                         </thead>
 
-                        <!-- JavaScript 動態產生資料 -->
                         <tbody id="historyTableBody"></tbody>
                     </table>
                 </div>
 
-                <!-- 7. 例外狀態 -->
                 <div id="statePanel" class="state-panel" role="status" hidden>
                     <span id="stateIcon" class="material-symbols-outlined"></span>
                     <h2 id="stateTitle"></h2>
@@ -189,9 +182,8 @@
                     <button id="stateAction" class="primary" type="button" hidden></button>
                 </div>
 
-                <!-- 8. 表格底部資訊 -->
                 <footer class="table-footer">
-                    <span id="tableFooter">個人歷史對局紀錄</span>
+                    <span id="tableFooter">歷史對局紀錄</span>
                     <span>Sovereign Privé</span>
                 </footer>
             </section>

@@ -1,4 +1,3 @@
-
 package blackjack.controller;
 
 import blackjack.model.GameRecord;
@@ -6,38 +5,39 @@ import blackjack.repository.HistoryRepository;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-// 歷史紀錄 API
 @RestController
 @RequestMapping("/api/history")
 public class HistoryController {
 
     private final HistoryRepository historyRepository;
 
-    // Spring Boot 自動注入 Repository
-    public HistoryController(
-            HistoryRepository historyRepository) {
+    public HistoryController(HistoryRepository historyRepository) {
         this.historyRepository = historyRepository;
     }
 
-    // ==========================================
-    // 功能 1：查詢全部歷史紀錄
-    // GET http://localhost:8080/api/history
-    // ==========================================
+    // 登入會員可以查看所有對局紀錄。
     @GetMapping
-    public List<GameRecord> getAllHistory() {
-        return historyRepository.findAll();
+    public ResponseEntity<List<GameRecord>> getAllHistory(
+            @SessionAttribute(name = "memberUid", required = false) Integer memberUid) {
+        if (memberUid == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        return ResponseEntity.ok(historyRepository.findAll());
     }
 
-    // ==========================================
-    // 功能 2：依照紀錄 ID 查詢
-    // GET http://localhost:8080/api/history/1
-    // ==========================================
+    // 依紀錄 ID 查詢單筆對局。
     @GetMapping("/{id}")
     public ResponseEntity<GameRecord> getHistoryById(
-            @PathVariable int id) {
+            @PathVariable("id") int id,
+            @SessionAttribute(name = "memberUid", required = false) Integer memberUid) {
+        if (memberUid == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
         GameRecord record = historyRepository.findById(id);
 
@@ -48,49 +48,45 @@ public class HistoryController {
         return ResponseEntity.ok(record);
     }
 
-    // ==========================================
-    // 功能 3：依照玩家姓名查詢
-    // GET /api/history/search?name=Amy
-    // ==========================================
+    // 依完整玩家名稱查詢。
     @GetMapping("/search")
-    public List<GameRecord> searchHistoryByName(
-            @RequestParam String name) {
+    public ResponseEntity<List<GameRecord>> searchHistoryByName(
+            @RequestParam("name") String name,
+            @SessionAttribute(name = "memberUid", required = false) Integer memberUid) {
+        if (memberUid == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
-        return historyRepository.findByPlayerName(name);
+        if (name.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        return ResponseEntity.ok(historyRepository.findByPlayerName(name.trim()));
     }
 
-    // ==========================================
-    // 功能 4：依照玩家 UID 查詢
-    // GET /api/history/player/1
-    // ==========================================
+    // 依玩家 UID 查詢。
     @GetMapping("/player/{uid}")
-    public List<GameRecord> searchHistoryByUid(
-            @PathVariable int uid) {
+    public ResponseEntity<List<GameRecord>> searchHistoryByUid(
+            @PathVariable("uid") int uid,
+            @SessionAttribute(name = "memberUid", required = false) Integer memberUid) {
+        if (memberUid == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
 
-        return historyRepository.findByUid(uid);
+        return ResponseEntity.ok(historyRepository.findByUid(uid));
     }
 
-    // ==========================================
-    // 功能 5：新增遊戲歷史紀錄
-    // POST http://localhost:8080/api/history
-    // ==========================================
+    // 新增遊戲歷史紀錄。
     @PostMapping
-    public ResponseEntity<String> createHistory(
-            @RequestBody GameRecord record) {
-
-        // 將收到的遊戲紀錄交給 Repository
+    public ResponseEntity<String> createHistory(@RequestBody GameRecord record) {
         int rows = historyRepository.save(record);
 
-        // 成功新增一筆資料
         if (rows == 1) {
-            return ResponseEntity
-                    .status(201)
+            return ResponseEntity.status(HttpStatus.CREATED)
                     .body("History saved successfully!");
         }
 
-        // 新增失敗
-        return ResponseEntity
-                .internalServerError()
+        return ResponseEntity.internalServerError()
                 .body("History save failed!");
     }
 }
